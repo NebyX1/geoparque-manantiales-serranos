@@ -1,15 +1,17 @@
 :root {
-  --paper: #f5f0e5;
-  --white: #fff9ed;
-  --forest: #214b37;
-  --deep: #122d23;
-  --green: #426e43;
-  --lime: #dfc568;
-  --sage: #e5e7d4;
-  --ink: #233e2d;
-  --muted: #646e5c;
-  --ochre: #ca8c4f;
-  --line: #25463230;
+  --paper: #f2faf7;
+  --white: #fbfefc;
+  --forest: #145477;
+  --deep: #11374f;
+  --green: #386637;
+  --lime: #dfec9c;
+  --sage: #dcefe8;
+  --ink: #193d51;
+  --muted: #42606a;
+  --ochre: #a76032;
+  --blue: #176f9f;
+  --line: #274f6030;
+  --headline: 'Montserrat Variable', var(--sans);
   --nav: 94px;
   --radius: 8px;
   --gutter: clamp(22px, 5.2vw, 100px);
@@ -39,14 +41,14 @@ select {
 .dialog-head h2,
 .quiz-card h3,
 .trip-empty h3 {
-  font-family: var(--display);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-  line-height: 0.94;
+  font-family: var(--headline);
+  font-weight: 760;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
 }
 .display {
-  font-size: clamp(3.875rem, calc(7.5vw * var(--text-scale)), 7.625rem);
+  font-size: clamp(2.125rem, 1.2rem + 3.7vw, 4.75rem);
+  overflow-wrap: anywhere;
 }
 .display em,
 .footer-title em,
@@ -55,12 +57,7 @@ select {
   font-weight: inherit;
   font-style: normal;
   letter-spacing: inherit;
-  color: #66824a;
-}
-.chapter {
-  font: 700 var(--type-small) var(--display);
-  font-style: normal;
-  letter-spacing: 0.08em;
+  color: var(--forest);
 }
 .eyebrow {
   font-size: var(--type-small);
@@ -131,12 +128,6 @@ select {
   font-size: var(--type-small);
   white-space: nowrap;
 }
-.desktop-nav a .nav-number {
-  font-family: var(--display);
-  color: #7b895b;
-  font-size: var(--type-small);
-  margin-right: 6px;
-}
 .trip-button {
   border: 1px solid var(--line);
   background: transparent;
@@ -152,8 +143,7 @@ select {
   background: var(--ochre);
 }
 .mobile-menu a {
-  font: 700 clamp(1.875rem, calc(6vw * var(--text-scale)), 3rem)/1 var(--display);
-  text-transform: uppercase;
+  font: 700 clamp(1.875rem, calc(6vw * var(--text-scale)), 3rem)/1 var(--headline);
   letter-spacing: -0.02em;
   min-height: 69px;
 }

@@ -30,25 +30,11 @@ export function storyPhotoSizes(asset: Pick<ImageMetadata, 'width' | 'height'>):
   ].join(', ');
 }
 
-// object-fit: cover scales a landscape by height on a tall viewport. Its
-// required source width is larger than the visible, cropped horizontal slot.
-// Keep these breakpoints aligned with hero.css and responsive.css.
+// The image can be wider than its window when cover scales it by height.
+// Keep the frame ratios and breakpoints aligned with hero.css.
 export function heroSizes(asset: Pick<ImageMetadata, 'width' | 'height'>): string {
   const ratio = asset.width / asset.height;
-  const px = (value: number) => `${(value * ratio).toFixed(3)}px`;
-  const size = (minimum: number, maximum: number, nav: number) => {
-    const height = `clamp(${px(minimum)}, calc(${(100 * ratio).toFixed(3)}svh - ${px(nav)}), ${px(maximum)})`;
-    // The editorial cover fills the whole hero, which can grow past its CSS minimum
-    // when the title and footer take more space. Keep the source at native width
-    // when the viewport makes the layout taller than the raster.
-    const content = `min(${px(maximum)}, calc(${(90 * ratio).toFixed(3)}svh + ${px(350)}))`;
-    return `max(100vw, ${height}, ${content})`;
-  };
-  return [
-    `(max-width: 359px) ${size(915, 1060, 84)}`,
-    `(max-width: 620px) ${size(900, 1060, 84)}`,
-    `(max-width: 900px) ${size(830, 1050, 94)}`,
-    `(max-width: 1100px) ${size(840, 1160, 94)}`,
-    size(820, 1240, 94),
-  ].join(', ');
+  const mobile = Math.max(1, ratio / (4 / 3));
+  const wide = Math.max(1, ratio / (16 / 10));
+  return `(max-width: 620px) ${(100 * mobile).toFixed(3)}vw, (max-width: 900px) ${(100 * wide).toFixed(3)}vw, min(${(54 * wide).toFixed(3)}vw, ${(760 * wide).toFixed(3)}px)`;
 }

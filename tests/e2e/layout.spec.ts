@@ -81,13 +81,13 @@ test('la descripción, el crédito y los capítulos de portada conservan su espa
       const chapters = hero.querySelector('.hero-footer')!.getBoundingClientRect();
       const tabs = hero.querySelector('.hero-tabs')!;
       return {
-        creditGap: credit.top - actions.bottom,
+        creditSeparated: credit.top > actions.bottom || credit.left > actions.right,
         chapterGap: chapters.top - credit.bottom,
         tabOverflow: tabs.scrollWidth - tabs.clientWidth,
       };
     });
     const size = `${viewport.width}×${viewport.height}`;
-    expect(layout.creditGap, size).toBeGreaterThan(0);
+    expect(layout.creditSeparated, size).toBe(true);
     expect(layout.chapterGap, size).toBeGreaterThan(0);
     expect(layout.tabOverflow, size).toBeLessThanOrEqual(1);
   }

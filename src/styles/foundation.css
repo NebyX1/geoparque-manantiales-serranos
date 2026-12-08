@@ -248,13 +248,6 @@ summary:focus-visible,
   max-width: 430px;
   color: var(--muted);
 }
-.chapter {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 1rem;
-  color: var(--muted);
-}
-
 .site-header {
   height: var(--nav);
   position: fixed;

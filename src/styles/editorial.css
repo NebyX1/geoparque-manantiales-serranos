@@ -275,41 +275,6 @@
 .visit-contact p {
   font-size: var(--type-body);
 }
-.footer {
-  background: #162e25;
-  padding-block: 85px 24px;
-}
-.footer-title {
-  font-size: clamp(4.0625rem, calc(7.6vw * var(--text-scale)), 7.6875rem);
-  line-height: 0.89;
-}
-.footer-title em {
-  color: var(--lime);
-}
-.footer-nav {
-  font-size: var(--type-small);
-}
-.footer-nav a,
-.footer-nav button {
-  font-size: var(--type-control);
-  line-height: 1.8;
-}
-.footer-logo-card {
-  border-radius: 2px;
-  background: var(--paper);
-}
-.footer-ridges {
-  height: 98px;
-}
-.footer-small {
-  font-size: var(--type-small);
-}
-.footer-tail {
-  font-size: var(--type-small);
-}
-.motion-btn {
-  font-size: var(--type-control);
-}
 .back-top {
   background: var(--lime);
   color: var(--deep);

@@ -1,15 +1,37 @@
 ---
 import Photo from '../brand/Photo.astro';
+
+const marks = [
+  {
+    key: 'campaign-brand',
+    alt: 'Geoparque Mundial de la UNESCO Manantiales Serranos',
+    sizes: '7.75rem',
+  },
+  { key: 'campaign-unesco', alt: 'UNESCO Geoparque mundial', sizes: '6.25rem' },
+  { key: 'campaign-idl', alt: 'Intendencia de Lavalleja', sizes: '3.75rem' },
+  { key: 'campaign-rutas', alt: 'Rutas UNESCO Uruguay', sizes: '3.75rem' },
+  {
+    key: 'campaign-cure',
+    alt: 'Centro Universitario Regional del Este y Universidad de la República',
+    sizes: '13rem',
+  },
+  {
+    key: 'campaign-ministerios',
+    alt: 'Ministerios de Educación y Cultura, Industria, Energía y Minería, Turismo y Ambiente',
+    sizes: '(max-width: 620px) 90vw, 24rem',
+  },
+];
 ---
 
 <footer class="footer">
   <div class="section-inner">
     <div class="footer-top">
-      <p class="footer-title">
-        El conocimiento
-        <br />
-        también <em>cuida.</em>
-      </p>
+      <div class="footer-message">
+        <p class="footer-title">
+          El conocimiento <em>también cuida.</em>
+        </p>
+        <p class="footer-small">Geoparque Manantiales Serranos · Lavalleja, Uruguay</p>
+      </div>
       <nav aria-label="Navegación del pie" class="footer-nav">
         <a href="/inicio/#historia">Historia de la Tierra</a>
         <a href="/inicio/#naturaleza">Agua y biodiversidad</a>
@@ -22,23 +44,25 @@ import Photo from '../brand/Photo.astro';
         <a href="/experiencia/" data-astro-reload data-astro-prefetch="false">
           Entrar a la experiencia 3D
         </a>
-        <a href="/">Elegir cómo explorar</a>
+        <a href="/" data-astro-reload>
+          Elegir cómo explorar
+        </a>
         <a href="/creditos-fotograficos/">Fotografías y fuentes</a>
         <a href="/accesibilidad/">Accesibilidad</a>
-        <button data-action="privacy">Tu privacidad</button>
+        <button type="button" data-action="privacy">
+          Tu privacidad
+        </button>
       </nav>
     </div>
-    <div class="footer-bottom">
-      <div class="footer-logo-card">
-        <Photo alt="Manantiales Serranos Geoparque Mundial de la UNESCO" assetKey="site-brand" />
-        <Photo alt="UNESCO Geoparque mundial" assetKey="unesco" sizes="65px" />
-      </div>
-      <p class="footer-small">
-        Lavalleja, Uruguay.
-        <br />
-        Un territorio para comprender la Tierra y cuidar la vida.
-        <br />
-      </p>
+    <ul class="footer-marks" aria-label="Identidad y logos institucionales">
+      {marks.map(({ key, alt, sizes }) => (
+        <li class={key}>
+          <Photo assetKey={key} {alt} {sizes} />
+        </li>
+      ))}
+    </ul>
+    <div class="footer-tail">
+      <span>Manantiales Serranos · 2026</span>
       <button
         type="button"
         aria-pressed="false"
@@ -51,30 +75,6 @@ import Photo from '../brand/Photo.astro';
         </svg>
         <span>Reducir movimiento</span>
       </button>
-    </div>
-    <svg aria-hidden="true" class="footer-ridges" preserveAspectRatio="none" viewBox="0 0 1400 120">
-      <path
-        d="M0 107Q150 47 275 98T550 74Q690 -20 820 75T1050 62Q1200 0 1400 61V120H0Z"
-        fill="#41623b"
-      ></path>
-      <path
-        d="M0 120Q145 76 255 111T520 88Q710 5 850 94T1140 70Q1230 53 1400 92V120Z"
-        fill="#7e9752"
-      ></path>
-      <path
-        d="M0 120Q200 102 350 117T680 101T1050 110T1400 112"
-        fill="none"
-        stroke="#d4e885"
-        stroke-width="1.5"
-      ></path>
-    </svg>
-    <div class="footer-tail">
-      <span>MANANTIALES SERRANOS · 2026</span>
-      <span>
-        Observar y comprender.
-        <br />
-        Aprender para conservar.
-      </span>
     </div>
   </div>
   <a class="round back-top" id="back-top" href="/inicio/#inicio" aria-label="Volver al inicio">

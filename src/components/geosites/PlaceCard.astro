@@ -14,11 +14,7 @@ const position = cardPhotoPosition(place.image);
 ---
 
 <article class="place-card reveal" data-id={place.id}>
-  <a
-    class:list={['place-visual', { 'place-visual--framed': position }]}
-    href={href}
-    aria-label={`Conocer ${place.name}`}
-  >
+  <a class="place-visual" href={href} aria-label={`Conocer ${place.name}`}>
     <Photo
       assetKey={place.image}
       profile="place-card"

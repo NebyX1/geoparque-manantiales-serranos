@@ -641,6 +641,96 @@
     }
   },
   "components": {
+    "campaign/cure-udelar.webp": {
+      "decision": "conservada",
+      "observation": "PNG original del objeto inteligente «LOGOS CURE UDELAR».",
+      "treatment": "Conservar la composición y el color del material gráfico. Exportar a WebP y verificar el encuadre en la web tradicional.",
+      "width": 1080,
+      "height": 196,
+      "sha256": "b2cb9e8c9c9e0c0ea8dcd349ea108299b43ed786fd8522017af9102b7c1cd042",
+      "source": "Materiales Vasco · TRÁFICO WEB MANANTIALES SERRANOS · CARTEL SALÓN productores GEOPARQUE MANANTIALES.psd"
+    },
+    "campaign/franja-serrana.webp": {
+      "decision": "conservada",
+      "observation": "Recorte de la parte inferior para el pie de página y las cabeceras.",
+      "treatment": "Conservar la composición y el color del material gráfico. Exportar a WebP y verificar el encuadre en la web tradicional.",
+      "width": 1920,
+      "height": 480,
+      "sha256": "48afaa289db8b96700d23d6a450af7202cd4b9ba9abc8961328583f221aa3aeb",
+      "source": "Materiales Vasco · TRÁFICO WEB MANANTIALES SERRANOS · BASE PANTALLA VIDEO EVENTO.psd"
+    },
+    "campaign/geoparques-unesco.webp": {
+      "decision": "conservada",
+      "observation": "PNG original del objeto inteligente «LOGO GEOPARQUE UNESCO MANANTIALES».",
+      "treatment": "Conservar la composición y el color del material gráfico. Exportar a WebP y verificar el encuadre en la web tradicional.",
+      "width": 940,
+      "height": 708,
+      "sha256": "7f16824b0644f50f7cdd0d611505a8a98c0a99748b0f22c2890b057bb8e06e9b",
+      "source": "Materiales Vasco · TRÁFICO WEB MANANTIALES SERRANOS · CARTEL SALÓN productores GEOPARQUE MANANTIALES.psd"
+    },
+    "campaign/intendencia-lavalleja.webp": {
+      "decision": "conservada",
+      "observation": "Capa visible «IDL».",
+      "treatment": "Conservar la composición y el color del material gráfico. Exportar a WebP y verificar el encuadre en la web tradicional.",
+      "width": 623,
+      "height": 800,
+      "sha256": "f844f9cc6ba98c5c61dad6e9d34bb66778eb95278490bf05f5b0de937de8a432",
+      "source": "Materiales Vasco · TRÁFICO WEB MANANTIALES SERRANOS · QUÉ ES UN GEOPARQUE.psd"
+    },
+    "campaign/manantiales-serranos.webp": {
+      "decision": "conservada",
+      "observation": "Composición visible con transparencia y recorte al contorno del logo.",
+      "treatment": "Conservar la composición y el color del material gráfico. Exportar a WebP y verificar el encuadre en la web tradicional.",
+      "width": 980,
+      "height": 829,
+      "sha256": "15aaa321e05ec1159842b8352dc27f3e376aafb65acd4661651aee3674817990",
+      "source": "Materiales Vasco · TRÁFICO WEB MANANTIALES SERRANOS · LOGO GEOPARQUE UNESCO MANANTIALES.psd"
+    },
+    "campaign/ministerios.webp": {
+      "decision": "conservada",
+      "observation": "Capas visibles del grupo «MINISTERIOS», con su escudo y textos originales.",
+      "treatment": "Conservar la composición y el color del material gráfico. Exportar a WebP y verificar el encuadre en la web tradicional.",
+      "width": 1102,
+      "height": 155,
+      "sha256": "f6526e3823f6fa78e2f0efca3419b1265cfca91aadcf1db0eaf82f23dbf8e744",
+      "source": "Materiales Vasco · TRÁFICO WEB MANANTIALES SERRANOS · HOJA PRESENTACIÓN MANANTIALES.psd"
+    },
+    "campaign/paisaje-movil.webp": {
+      "decision": "conservada",
+      "observation": "Recorte del sector derecho con cerros, agua y sol para pantallas angostas.",
+      "treatment": "Conservar la composición y el color del material gráfico. Exportar a WebP y verificar el encuadre en la web tradicional.",
+      "width": 1080,
+      "height": 909,
+      "sha256": "b3595f5c60180cdea201f30547051a4c4cb1bf48bac2cfa9dd0eca4753e92bbd",
+      "source": "Materiales Vasco · TRÁFICO WEB MANANTIALES SERRANOS · BASE PANTALLA VIDEO EVENTO.psd"
+    },
+    "campaign/paisaje.webp": {
+      "decision": "conservada",
+      "observation": "Composición visible de la plantilla de pantalla. Cerros, agua y textura.",
+      "treatment": "Conservar la composición y el color del material gráfico. Exportar a WebP y verificar el encuadre en la web tradicional.",
+      "width": 2560,
+      "height": 1440,
+      "sha256": "1ecd64ce86fbb2dcc0f3ee1d8093ab21614fac4c8de005520dc3c277554b6e9b",
+      "source": "Materiales Vasco · TRÁFICO WEB MANANTIALES SERRANOS · BASE PANTALLA VIDEO EVENTO.psd"
+    },
+    "campaign/papel.webp": {
+      "decision": "conservada",
+      "observation": "Recorte de la textura celeste de la plantilla.",
+      "treatment": "Conservar la composición y el color del material gráfico. Exportar a WebP y verificar el encuadre en la web tradicional.",
+      "width": 1280,
+      "height": 476,
+      "sha256": "d16b09b38dc0b268b9e619951f860f11cc73743b6c46e2c8b8e9d51efed3e6b5",
+      "source": "Materiales Vasco · TRÁFICO WEB MANANTIALES SERRANOS · BASE PANTALLA VIDEO EVENTO.psd"
+    },
+    "campaign/rutas-unesco.webp": {
+      "decision": "conservada",
+      "observation": "Composición visible con transparencia y recorte al contorno del logo.",
+      "treatment": "Conservar la composición y el color del material gráfico. Exportar a WebP y verificar el encuadre en la web tradicional.",
+      "width": 545,
+      "height": 780,
+      "sha256": "0032d5392755b5b11d9dc6962ade7a040c4b1304f716f87c2b41016dc9d65d37",
+      "source": "Materiales Vasco · TRÁFICO WEB MANANTIALES SERRANOS · rutas unesco.psd"
+    },
     "entry/territorio-3d.webp": {
       "decision": "conservada",
       "observation": "La ilustración de entrada tiene capas definidas y un foco reconocible con su interfaz.",

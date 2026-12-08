@@ -6,10 +6,10 @@ export function initGeologicalStory(c) {
   const geoScenes = c.$$('.geo-scene');
   const geoTabs = c.$$('[data-chapter]');
   const geoColors = [
-    [36, 74, 56],
-    [195, 147, 83],
-    [36, 83, 91],
-    [92, 107, 64],
+    [33, 76, 99],
+    [222, 184, 138],
+    [26, 88, 122],
+    [62, 103, 64],
   ];
   const geoRotations = [-2, 1.5, -1.5, 1.6];
   const clampGeo = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
@@ -19,20 +19,12 @@ export function initGeologicalStory(c) {
   };
   let geoMode = 'static',
     geoActive = -1,
-    geoMetrics = { start: 0, range: 1, heroHeight: 820 };
+    geoMetrics = { start: 0, range: 1 };
   let geoResizeTimer;
   function fitDisplayType() {
-    const title = c.$('.hero h1');
-    if (!title) return;
-    title.style.removeProperty('font-size');
     if (document.documentElement.dataset.textSize || innerWidth <= 360) {
       c.$$('.geo-title').forEach((heading) => heading.style.removeProperty('font-size'));
       return;
-    }
-    let max = 0;
-    c.$$('.hero-word>span', title).forEach((line) => (max = Math.max(max, line.scrollWidth)));
-    if (max > title.clientWidth && title.clientWidth > 0) {
-      title.style.fontSize = `${parseFloat(getComputedStyle(title).fontSize) * (title.clientWidth / max) * 0.985}px`;
     }
     geoScenes.forEach((scene) => {
       const heading = c.$('.geo-title', scene);
@@ -50,7 +42,6 @@ export function initGeologicalStory(c) {
     geoMetrics = {
       start: geoStory.getBoundingClientRect().top + scrollY - nav,
       range: Math.max(1, geoStory.offsetHeight - geoStage.offsetHeight),
-      heroHeight: c.$('#inicio').offsetHeight,
     };
   }
   function activeGeo(index) {
@@ -98,16 +89,9 @@ export function initGeologicalStory(c) {
     activeGeo(remembered);
     measureGeo();
     updateGeoMotion();
-    if (c.reduced) c.$$('.hero-hill').forEach((node) => (node.style.transform = ''));
   }
   function updateGeoMotion() {
     const y = scrollY;
-    if (!c.reduced && y < geoMetrics.heroHeight + 100) {
-      c.$$('.hero-hill').forEach(
-        (node, i) =>
-          (node.style.transform = `translate3d(0,${(y * [0.1, 0.05, 0.012][i]).toFixed(1)}px,0)`),
-      );
-    }
     if (geoMode === 'pinned') {
       const progress = clampGeo((y - geoMetrics.start) / geoMetrics.range);
       const logical = progress * 3.85;

@@ -1,8 +1,10 @@
 @import './fonts.css';
+@import '@fontsource-variable/montserrat';
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 @import './geopark.css';
 @import './pages.css';
+@import './campaign.css';
 @plugin 'daisyui' {
   themes: false;
   include: loading;
@@ -11,26 +13,18 @@
 :root {
   --forest-deep: var(--deep);
   --moss: var(--green);
-  --water: #24535b;
-  --stone: #c39353;
+  --water: #184f6d;
+  --stone: #b17a40;
   --cream: var(--paper);
   --sun: var(--lime);
   --body: var(--sans);
   --header-h: var(--nav);
-}
-.hero-image picture {
-  display: contents;
 }
 astro-island {
   display: contents;
 }
 .place-visual astro-island {
   display: contents;
-}
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 html:not(.js) .place-card {
   display: block !important;
@@ -73,14 +67,9 @@ html.reduce-motion *::after {
   border: 0;
 }
 
-/* Small text keeps the original palette with sufficient contrast. */
-:root {
-  --muted: #56624e;
-}
-.desktop-nav a .nav-number,
 .map-list .map-index,
 .culture-story > small {
-  color: #56624e;
+  color: var(--muted);
 }
 .planner-intro .eyebrow,
 .planner-intro h2 em,
@@ -93,7 +82,4 @@ html.reduce-motion *::after {
   text-decoration: underline;
   display: inline-block;
   margin-top: 6px;
-}
-.geo-scene:nth-child(4) {
-  --scene-bg: #5c6b40;
 }

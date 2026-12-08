@@ -1,0 +1,320 @@
+/* Shared identity for the traditional site, taken from the campaign artwork. */
+.has-site-header {
+  accent-color: var(--forest);
+}
+
+.site-header {
+  background: var(--white);
+  color: var(--deep);
+}
+
+.site-header.scrolled {
+  background: #f8fdfbf5;
+}
+
+.desktop-nav a {
+  font-weight: 700;
+}
+
+.desktop-nav a[aria-current='location'] {
+  color: var(--forest);
+}
+
+.site-header .progress {
+  height: 3px;
+  background: var(--blue);
+}
+
+.has-site-header button.accessibility-trigger {
+  border-color: #6b939f;
+  color: var(--deep);
+  background: var(--sage);
+}
+
+.has-site-header .accessibility-trigger:hover {
+  background: #cae8de;
+}
+
+.has-site-header .serrana-trigger {
+  border-color: var(--forest);
+  background: var(--forest);
+}
+
+.has-site-header .serrana-trigger:hover {
+  background: var(--deep);
+}
+
+.mobile-menu {
+  background: var(--paper) url('../assets/images/campaign/franja-serrana.webp') center bottom / auto
+    12rem no-repeat;
+}
+
+.mobile-menu a {
+  font-family: var(--headline);
+  font-size: clamp(1.25rem, 0.75rem + 3.5vw, 2.125rem);
+  text-transform: none;
+  letter-spacing: -0.04em;
+}
+
+.btn:hover {
+  background: var(--deep);
+  box-shadow: 0 0.65rem 1.2rem -0.65rem #123c626b;
+}
+
+.btn.outline:hover {
+  background: var(--sage);
+  color: var(--deep);
+}
+
+.btn:is(.light, .lime):hover {
+  background: #e7f2be;
+  color: var(--deep);
+}
+
+.intro {
+  background:
+    linear-gradient(100deg, #f2faf7, #f2faf7a3 48%, #f2faf7 100%),
+    url('../assets/images/campaign/papel.webp') center / cover;
+}
+
+.intro-copy .display,
+.geo-intro .display,
+.nature-words .display {
+  font-size: clamp(2.05rem, 1.2rem + 3.35vw, 4.5rem);
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+.territory-mark {
+  color: #3c858a;
+  filter: drop-shadow(0.55rem 0.7rem 0 #90c7a866);
+}
+
+.geo-intro .eyebrow,
+.geo-intro .section-lead {
+  color: #d9eee8;
+}
+
+.geo-intro .display em {
+  color: var(--lime);
+}
+
+.route-page #contenido {
+  background:
+    linear-gradient(#f0faf6a6, var(--paper) 26rem),
+    url('../assets/images/campaign/papel.webp') center top / 100% 25rem no-repeat;
+}
+
+.route-page .editorial-page > h1 {
+  color: var(--deep);
+  font: 760 clamp(2.125rem, 1.25rem + 3.8vw, 4.75rem) / 1.045 var(--headline);
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+
+.route-page .story-page .article-reading h2 {
+  color: var(--forest);
+  font-family: var(--headline);
+  letter-spacing: -0.04em;
+}
+
+.place-page .detail-main {
+  background: var(--paper);
+}
+
+.place-page .detail-title {
+  color: var(--deep);
+  font-size: clamp(2.15rem, 1.25rem + 4vw, 4.9rem);
+  line-height: 1.03;
+  overflow-wrap: anywhere;
+}
+
+.place-page .detail-body h2 {
+  color: var(--forest);
+}
+
+.route-page .explore {
+  background: transparent;
+}
+
+.explore .filterbar {
+  border-block: 1px solid var(--line);
+  padding-block: 0.875rem;
+}
+
+.search-field,
+.atlas-toolbar .select {
+  background: var(--white);
+  border: 1px solid #6b939f;
+}
+
+.culture .culture-art,
+.footer {
+  background-color: #e3f4ef;
+}
+
+.footer {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(3.25rem, 6.5vw, 6rem) var(--gutter) 1.15rem;
+  color: var(--deep);
+  border-block-start: 1px solid var(--line);
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  block-size: clamp(9rem, 20vw, 18rem);
+  background: url('../assets/images/campaign/franja-serrana.webp') center bottom / cover no-repeat;
+  mask-image: linear-gradient(transparent, #000 40%);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+}
+
+.footer-title {
+  max-inline-size: 14ch;
+  color: var(--deep);
+  font-size: clamp(2rem, 1.05rem + 3.6vw, 4.4rem);
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+.footer-title em {
+  display: block;
+  color: var(--forest);
+}
+
+.footer-small {
+  margin-block-start: 1rem;
+  color: var(--muted);
+  font-size: var(--type-small);
+}
+
+.footer-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: start;
+  gap: 0.125rem 1.25rem;
+}
+
+.footer-nav :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-block-size: 44px;
+  padding: 0.3rem 0;
+  text-align: start;
+  font-size: var(--type-control);
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--forest);
+  background: none;
+}
+
+.footer-nav :is(a, button):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.footer-marks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.7fr) minmax(0, 2.75fr);
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 2.25rem);
+  margin-block: clamp(1.5rem, 4vw, 3.5rem) 1.05rem;
+  padding: clamp(0.9rem, 2.4vw, 2.15rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--white);
+  list-style: none;
+}
+
+.footer-marks li {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+}
+
+.footer-marks img {
+  inline-size: min(100%, var(--mark-width));
+  block-size: auto;
+  object-fit: contain;
+}
+
+.footer-marks .campaign-brand {
+  --mark-width: 7.75rem;
+}
+.footer-marks .campaign-unesco {
+  --mark-width: 6.25rem;
+}
+.footer-marks :is(.campaign-idl, .campaign-rutas) {
+  --mark-width: 3.75rem;
+}
+.footer-marks .campaign-cure {
+  --mark-width: 13rem;
+}
+.footer-marks .campaign-ministerios {
+  --mark-width: 24rem;
+}
+
+.footer-tail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.25rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--white);
+  color: var(--muted);
+  font-size: var(--type-small);
+}
+
+.motion-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding-inline: 0;
+  background: transparent;
+  color: var(--forest);
+  font-size: var(--type-control);
+  font-weight: 650;
+  text-align: start;
+}
+
+@media (max-width: 900px) {
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-title {
+    max-inline-size: 25ch;
+  }
+
+  .footer-marks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .footer-marks :is(.campaign-cure, .campaign-ministerios) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 460px) {
+  .footer-marks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+html[data-text-size] .footer-nav {
+  grid-template-columns: minmax(0, 1fr);
+}

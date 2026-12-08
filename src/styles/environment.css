@@ -1,5 +1,5 @@
 .environment {
-  background: #e8ecdf;
+  background: var(--sage);
 }
 .knowledge-grid {
   display: grid;
@@ -13,7 +13,7 @@
   border: 0;
   border-radius: 30px;
   background: transparent;
-  box-shadow: 0 22px 48px -26px rgb(20 48 31 / 25%);
+  box-shadow: 0 22px 48px -26px rgb(17 55 79 / 25%);
 }
 .knowledge-image {
   flex-shrink: 0;
@@ -32,7 +32,7 @@
   flex: 1;
   gap: 18px;
   padding: clamp(24px, 3vw, 40px);
-  background: #f8f6ee;
+  background: var(--white);
 }
 .knowledge-copy h3 {
   margin: 0;
@@ -127,7 +127,7 @@
   margin: 12px 0;
 }
 .documentation {
-  background: #e8ecdf;
+  background: var(--sage);
 }
 .documentation .display {
   margin-top: 14px;
@@ -144,8 +144,8 @@
   padding: clamp(24px, 3vw, 38px);
   border: 0;
   border-radius: 24px;
-  background: #f8f6ee;
-  box-shadow: 0 20px 46px -28px rgb(20 48 31 / 24%);
+  background: var(--white);
+  box-shadow: 0 20px 46px -28px rgb(17 55 79 / 24%);
 }
 .document-index {
   font: 800 2rem / 1 var(--display);
@@ -178,8 +178,8 @@
   margin: 30px 0 38px;
   padding: clamp(22px, 3vw, 34px);
   border-radius: 24px;
-  background: #e8ecdf;
-  box-shadow: 0 18px 40px -28px rgb(20 48 31 / 20%);
+  background: var(--sage);
+  box-shadow: 0 18px 40px -28px rgb(17 55 79 / 20%);
 }
 .detail-body .learning-note h2 {
   margin-top: 18px;

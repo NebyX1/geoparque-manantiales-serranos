@@ -20,7 +20,7 @@
   min-height: 76px;
   border-bottom: 1px solid #fff3;
   z-index: 10;
-  background: #12271d26;
+  background: var(--deep);
   color: var(--white);
 }
 .geo-toolbar-label {
@@ -89,28 +89,28 @@
   color: var(--scene-ink);
 }
 .geo-scene:nth-child(1) {
-  --scene-bg: #244a38;
-  --scene-ink: #f7f0de;
-  --scene-accent: #e7be65;
-  --scene-art: #a6b16e;
+  --scene-bg: #214c63;
+  --scene-ink: #f2faf7;
+  --scene-accent: #dcec8d;
+  --scene-art: #8ac2b6;
 }
 .geo-scene:nth-child(2) {
-  --scene-bg: #c39353;
-  --scene-ink: #243d2b;
-  --scene-accent: #203e2b;
-  --scene-art: #f3d58e;
+  --scene-bg: #deb88a;
+  --scene-ink: #173d51;
+  --scene-accent: #173d51;
+  --scene-art: #f3e4ac;
 }
 .geo-scene:nth-child(3) {
-  --scene-bg: #24535b;
-  --scene-ink: #f4f0df;
-  --scene-accent: #b4d4b1;
-  --scene-art: #458484;
+  --scene-bg: #1a587a;
+  --scene-ink: #f2faf7;
+  --scene-accent: #b5e5df;
+  --scene-art: #66a9bf;
 }
 .geo-scene:nth-child(4) {
-  --scene-bg: #657446;
-  --scene-ink: #fff4df;
-  --scene-accent: #f4d078;
-  --scene-art: #a7af6c;
+  --scene-bg: #3e6740;
+  --scene-ink: #f2faf7;
+  --scene-accent: #e0ec9b;
+  --scene-art: #a2d173;
 }
 .geo-scene-inner {
   max-width: 1512px;
@@ -315,7 +315,7 @@
   border-top: 1px solid #fff3;
   font-size: var(--type-small);
   letter-spacing: 0.12em;
-  background: #12271d26;
+  background: #11374f35;
   color: var(--white);
 }
 .geo-footer b {

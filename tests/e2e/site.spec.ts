@@ -42,7 +42,7 @@ test('el logo del navbar vuelve al selector desde la web y las fichas', async ({
   }
 });
 test('home, fotografías, controles del hero y capítulos por teclado', async ({ page }) => {
-  await expect(page.locator('h1')).toContainText('MEMORIA.');
+  await expect(page.locator('h1')).toContainText(/tiene memoria\./i);
   const tabs = page.locator('[data-hero]');
   await tabs.nth(1).click();
   await expect(page.locator('#hero-counter')).toHaveText('02 / 04');
@@ -74,7 +74,7 @@ test('hero responsive: resolución suficiente para el recorte vertical', async (
         await img.decode();
         const bitmap = await createImageBitmap(await (await fetch(img.currentSrc)).blob());
         const box = img.getBoundingClientRect();
-        const hero = img.closest('.hero')!.getBoundingClientRect();
+        const frame = img.closest('.hero-images')!.getBoundingClientRect();
         const sourceWidth = innerWidth <= 620 ? mobileWidth : Number(img.dataset.photoWidth);
         const sourceHeight = Number(img.dataset.photoHeight);
         const required = Math.min(
@@ -82,14 +82,14 @@ test('hero responsive: resolución suficiente para el recorte vertical', async (
           Math.max(box.height, (box.width * sourceHeight) / sourceWidth),
         );
         const actual = bitmap.height;
-        const coversHero =
-          Math.abs(box.top - hero.top) < 1 &&
-          Math.abs(box.width - hero.width) < 1 &&
-          Math.abs(box.height - hero.height) < 1;
+        const coversFrame =
+          Math.abs(box.top - frame.top) < 1 &&
+          Math.abs(box.width - frame.width) < 1 &&
+          Math.abs(box.height - frame.height) < 1;
         bitmap.close();
-        return { actual, required, coversHero };
+        return { actual, required, coversFrame };
       }, crop.width);
-    expect(resolution.coversHero, `${width}×${height}`).toBe(true);
+    expect(resolution.coversFrame, `${width}×${height}`).toBe(true);
     expect(resolution.actual, `${width}×${height}`).toBeGreaterThanOrEqual(
       resolution.required * 0.98,
     );
@@ -122,7 +122,7 @@ for (const viewport of [
   { width: 1920, height: 920 },
   { width: 390, height: 844 },
 ]) {
-  test(`cada paisaje cubre toda la portada a ${viewport.width}px`, async ({ browser, baseURL }) => {
+  test(`cada paisaje cubre su marco a ${viewport.width}px`, async ({ browser, baseURL }) => {
     test.setTimeout(75_000);
     const context = await browser.newContext({
       ...(baseURL ? { baseURL } : {}),
@@ -140,13 +140,13 @@ for (const viewport of [
         await expect(image).toBeVisible();
         const frame = await image.evaluate((img) => {
           const box = img.getBoundingClientRect();
-          const hero = img.closest('.hero')!.getBoundingClientRect();
+          const canvas = img.closest('.hero-images')!.getBoundingClientRect();
           return {
             edges: [
-              box.left - hero.left,
-              box.top - hero.top,
-              box.right - hero.right,
-              box.bottom - hero.bottom,
+              box.left - canvas.left,
+              box.top - canvas.top,
+              box.right - canvas.right,
+              box.bottom - canvas.bottom,
             ],
             fit: getComputedStyle(img).objectFit,
           };

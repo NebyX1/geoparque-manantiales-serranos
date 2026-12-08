@@ -187,47 +187,10 @@ html:not(.js) .site-header #mobile-toggle {
 #contenido:focus-visible {
   outline-offset: -4px;
 }
-.footer-nav :is(a, button):focus-visible,
-.hero-footer button:focus-visible,
 .geo-toolbar button:focus-visible {
   outline-color: #fff9ed;
   box-shadow: 0 0 0 2px #122d23;
   outline-offset: 3px;
-}
-.hero .hero-caption {
-  background: #102b24;
-  padding: 3px 7px;
-  border-radius: 4px;
-}
-.hero .hero-description {
-  width: fit-content;
-  max-width: min(100%, 34ch);
-  padding: 0.55em 0.85em;
-  border-radius: 6px;
-  background: #102b24;
-  color: #fff9ed;
-  font-size: var(--type-body);
-}
-.hero-copy .hero-kicker {
-  text-shadow:
-    0 1px 4px #102b24,
-    0 0 8px #102b24;
-}
-.hero-footer {
-  background: #214b37;
-}
-.hero-footer::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0 calc(-1 * var(--gutter));
-  background: inherit;
-}
-.hero-tab .hero-tab-number {
-  color: #e4e8d9;
-}
-.hero-tab[aria-selected='true'] .hero-tab-number {
-  color: #dfc568;
 }
 .mobile-menu a {
   gap: 12px;
@@ -297,7 +260,6 @@ html:not(.js) .site-header #mobile-toggle {
   .site-header .brand {
     width: 68px;
   }
-  .js .hero-word > span,
   .js .geo-title > span {
     white-space: normal;
     overflow-wrap: anywhere;
@@ -335,33 +297,9 @@ html[data-text-size] .site-header .header-actions {
   flex-wrap: wrap;
   justify-content: flex-end;
 }
-html[data-text-size] :is(.hero-word, .geo-title) > span {
+html[data-text-size] .geo-title > span {
   white-space: normal;
   overflow-wrap: anywhere;
-}
-html[data-text-size] .hero-word {
-  overflow: visible;
-}
-html[data-text-size] .hero h1 {
-  font-size: min(var(--hero-title-size), max(18vw, 2.125rem));
-  line-height: 1.05;
-}
-html[data-text-size] .hero-seal {
-  display: none;
-}
-html[data-text-size] .hero-copy {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'kicker' 'title' 'actions';
-}
-html[data-text-size] .hero-tabs {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-html[data-text-size] .hero-tab strong {
-  max-width: none;
-}
-html[data-text-size] .hero-tab .hero-tab-number {
-  display: none;
 }
 html[data-text-size] .geo-toolbar {
   flex-wrap: wrap;
@@ -374,24 +312,6 @@ html[data-text-size] .geo-scene-inner {
 }
 html[data-text-size] .geo-number {
   flex-wrap: wrap;
-}
-html[data-text-size] .trust-strip {
-  display: flex;
-  flex-wrap: wrap;
-}
-html[data-text-size] .trust-strip .trust-item {
-  flex: 1 1 9rem;
-  display: flex;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-html[data-text-size] .trust-strip .trust-item span {
-  max-width: none;
-}
-html[data-text-size]
-  :is(.intro-copy, .section-heading, .detail-grid, .education-layout, .footer-top) {
-  min-width: 0;
-  overflow-wrap: anywhere;
 }
 html[data-text-size] :is(h1, h2, h3, h4, .btn, .text-link, .visit-note) {
   overflow-wrap: anywhere;
@@ -426,12 +346,8 @@ html[data-text-size] :is(.education-sticker, .nature-photo .photo-label) {
 html[data-text-size] .geo-photo {
   aspect-ratio: 16 / 9;
 }
-html[data-text-size] :is(.place-card, .route-card, .story-card, .culture-feature, .culture-story) {
+html[data-text-size] :is(.culture-feature, .culture-story) {
   grid-template-rows: clamp(190px, 32vw, 300px) auto;
-}
-html[data-text-size] :is(.place-visual, .route-image, .story-image) {
-  position: relative;
-  grid-area: 1 / 1;
 }
 html[data-text-size] :is(.culture-feature, .culture-story) > img {
   position: static;
@@ -439,16 +355,6 @@ html[data-text-size] :is(.culture-feature, .culture-story) > img {
 }
 html[data-text-size] :is(.culture-feature, .culture-story)::after {
   display: none;
-}
-html[data-text-size]
-  :is(
-    .place-content,
-    .route-content,
-    .story-card-content,
-    .culture-feature-copy,
-    .culture-story > div
-  ) {
-  background: #0c1c12;
 }
 html[data-text-size] .experience :is(.exp-loading, .exp-fallback) {
   overflow-wrap: anywhere;
@@ -480,9 +386,6 @@ html[data-text-size] .experience .exp-directory {
   overflow-wrap: anywhere;
 }
 @media (max-width: 1000px) {
-  html[data-text-size] :is(.detail-grid, .section-heading, .footer-top, .education-layout) {
-    grid-template-columns: minmax(0, 1fr);
-  }
   html[data-text-size] .section-heading {
     flex-wrap: wrap;
   }
@@ -490,13 +393,6 @@ html[data-text-size] .experience .exp-directory {
 @media (max-width: 450px) {
   html[data-text-size] .site-header .brand {
     width: 68px;
-  }
-  html[data-text-size] .hero h1 {
-    font-size: min(var(--hero-title-size), max(22.5vw, 2.5rem));
-    letter-spacing: -0.025em;
-  }
-  html[data-text-size] .hero h1 .outline-word {
-    font-size: 0.9em;
   }
   html[data-text-size] .atlas-toolbar {
     grid-template-columns: minmax(0, 1fr);

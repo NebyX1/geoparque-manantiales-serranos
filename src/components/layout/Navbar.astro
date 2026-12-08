@@ -15,42 +15,17 @@ const { serranaPlace } = Astro.props;
   <a aria-label="Manantiales Serranos, elegir experiencia" class="brand" href="/" data-astro-reload>
     <Photo
       alt="Geoparque Mundial de la UNESCO Manantiales Serranos"
-      assetKey="site-brand"
-      sizes="95px"
+      assetKey="campaign-brand"
+      sizes="(max-width: 620px) 4rem, 6rem"
       loading="eager"
     />
   </a>
   <nav aria-label="Navegación principal" class="desktop-nav">
-    <a href="/inicio/#historia">
-      <span class="nav-number" aria-hidden="true">
-        01
-      </span>
-      La Tierra
-    </a>
-    <a href="/inicio/#naturaleza">
-      <span class="nav-number" aria-hidden="true">
-        02
-      </span>
-      Agua y vida
-    </a>
-    <a href="/inicio/#aprender">
-      <span class="nav-number" aria-hidden="true">
-        03
-      </span>
-      Educación
-    </a>
-    <a href="/inicio/#explorar">
-      <span class="nav-number" aria-hidden="true">
-        04
-      </span>
-      Atlas
-    </a>
-    <a href="/inicio/#visita">
-      <span class="nav-number" aria-hidden="true">
-        05
-      </span>
-      Conservar
-    </a>
+    <a href="/inicio/#historia">La Tierra</a>
+    <a href="/inicio/#naturaleza">Agua y vida</a>
+    <a href="/inicio/#aprender">Educación</a>
+    <a href="/inicio/#explorar">Atlas</a>
+    <a href="/inicio/#visita">Conservar</a>
   </nav>
   <div class="header-actions">
     <AccessibilityTrigger />

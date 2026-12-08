@@ -17,7 +17,7 @@ const stories = Object.entries(articles);
       preguntas y formas de aprender desde el aula o en una actividad coordinada en el territorio.
     </p>
     <div class="stories-grid">
-      {stories.map(([slug, story], index) => (
+      {stories.map(([slug, story]) => (
         <article class="story-card reveal">
           <a class="story-image" href={`/historias/${slug}/`} aria-label={`Leer ${story.title}`}>
             <Photo assetKey={story.image} profile="place-card" alt={story.title} />
@@ -27,9 +27,6 @@ const stories = Object.entries(articles);
               <a href={`/historias/${slug}/`}>{story.title}</a>
             </h2>
             <p>{story.lead}</p>
-            <span class="story-index">
-              {String(index + 1).padStart(2, '0')} / {String(stories.length).padStart(2, '0')}
-            </span>
             <a class="story-cta" href={`/historias/${slug}/`}>
               Leer y aprender
               <svg class="icon" aria-hidden="true">

@@ -263,6 +263,10 @@ if (check) {
       const texture = relative.split(path.sep).join('/');
       if (!review.components[texture]) failures.push(`Falta la revisión visual de ${texture}`);
     }
+    if (relative.startsWith(`campaign${path.sep}`)) {
+      const artwork = relative.split(path.sep).join('/');
+      if (!review.components[artwork]) failures.push(`Falta la revisión visual de ${artwork}`);
+    }
   }
 }
 

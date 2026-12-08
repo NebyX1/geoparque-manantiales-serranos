@@ -136,7 +136,7 @@ test('el Molino Viejo conserva sus materiales estáticos al avanzar el reloj de 
   expect(changed).toBe(0);
   await page.locator('#experience-miniature-exit').click();
   await page.locator('a[href="/inicio/"]').first().click();
-  await expect(page.locator('h1')).toContainText('MEMORIA.');
+  await expect(page.locator('h1')).toContainText(/tiene memoria\./i);
   expect(errors).toEqual([]);
 });
 
@@ -153,7 +153,7 @@ test('la entrada ofrece las dos experiencias y mantiene enlaces utilizables sin 
   await expect(immersive).toBeVisible();
   await website.click();
   await expect(page).toHaveURL(/\/inicio\/$/);
-  await expect(page.locator('h1')).toContainText('MEMORIA.');
+  await expect(page.locator('h1')).toContainText(/tiene memoria\./i);
   await expect(page.locator('[data-hero]')).toHaveCount(4);
 
   const context = await browser.newContext({ javaScriptEnabled: false });
