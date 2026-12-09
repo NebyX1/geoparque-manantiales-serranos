@@ -1,5 +1,6 @@
 ---
 import portrait from '../../assets/images/serrana/gianna.webp';
+import reading from '../../assets/images/serrana/lectura.webp';
 import '../../styles/serrana.css';
 
 const suggestions = [
@@ -37,6 +38,12 @@ const suggestions = [
         <div class="serrana-portrait">
           <img data-serrana-image={portrait.src} alt="" width="512" height="512" decoding="async" />
           <canvas width="512" height="512" hidden></canvas>
+          <div class="serrana-reading" style={`--serrana-reading-art: url('${reading.src}')`}>
+            <span class="serrana-reading-frame"></span>
+            <span class="serrana-reading-frame serrana-reading-frame--page"></span>
+            <span class="serrana-reading-frame serrana-reading-frame--closed"></span>
+            <span class="serrana-reading-frame serrana-reading-frame--glasses"></span>
+          </div>
         </div>
       </div>
       <p data-serrana-avatar-label>
@@ -80,6 +87,16 @@ const suggestions = [
           </div>
         </div>
       </div>
+      <template data-serrana-research>
+        <div class="serrana-research" aria-hidden="true">
+          <div class="serrana-research-grid">
+            {[0, 1, 2, 1, 2, 3, 2, 3, 4].map((step) => (
+              <span style={`--serrana-step: ${step}`}></span>
+            ))}
+          </div>
+          <p>Consultando la guía del Geoparque</p>
+        </div>
+      </template>
       <p class="serrana-error" data-serrana-error role="alert" hidden></p>
       <form class="serrana-form" data-serrana-form>
         <label for="serrana-question" class="serrana-sr-only">

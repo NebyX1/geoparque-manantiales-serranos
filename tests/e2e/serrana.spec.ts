@@ -1,9 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 
-async function mockReply(page: Page) {
+async function mockReply(page: Page, wait?: Promise<void>) {
   const requests: unknown[] = [];
   await page.route('**/api/serrana/chat', async (route) => {
     requests.push(route.request().postDataJSON());
+    await wait;
     const events = [
       { type: 'delta', text: 'Cerro Arequita permite observar un paredón de roca volcánica.' },
       {
@@ -23,7 +24,8 @@ test('Serrana en la web contextualiza la consulta, muestra fuentes y devuelve el
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const requests = await mockReply(page);
+  const reply = Promise.withResolvers<void>();
+  const requests = await mockReply(page, reply.promise);
   await page.goto('/lugares/cerro-arequita/');
   const trigger = page.locator('button[data-serrana-open][data-serrana-place-id="1"]').first();
   await trigger.click();
@@ -34,6 +36,20 @@ test('Serrana en la web contextualiza la consulta, muestra fuentes y devuelve el
   await expect(dialog.locator('[data-serrana-context-name]')).toContainText('Cerro Arequita');
   await question.fill('¿Qué tipo de roca puedo ver acá?');
   await dialog.getByRole('button', { name: 'Enviar', exact: true }).click();
+  try {
+    await expect(dialog.getByText('Consultando la guía del Geoparque')).toBeVisible();
+    await expect(dialog.locator('.serrana-reading')).toBeVisible();
+    await expect(dialog.locator('.serrana-reading-frame--page')).toHaveCSS(
+      'animation-name',
+      'none',
+    );
+    await expect(dialog.locator('.serrana-research-grid span').first()).toHaveCSS(
+      'animation-name',
+      'none',
+    );
+  } finally {
+    reply.resolve();
+  }
   await expect(
     dialog.getByText('Cerro Arequita permite observar un paredón de roca volcánica.'),
   ).toBeVisible();
@@ -41,12 +57,59 @@ test('Serrana en la web contextualiza la consulta, muestra fuentes y devuelve el
     'href',
     '/lugares/cerro-arequita/',
   );
+  await expect(dialog.locator('.serrana-research')).toHaveCount(0);
+  await expect(dialog.locator('.serrana-reading')).toBeHidden();
   expect(requests).toEqual([
     { message: '¿Qué tipo de roca puedo ver acá?', history: [], context: { placeId: 1 } },
   ]);
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
+});
+
+test('la lectura animada de Serrana termina al detener la consulta o fallar la conexión', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() =>
+    localStorage.setItem('manantiales-serranos:tamano-texto:v1', '200'),
+  );
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  let attempts = 0;
+  await page.route('**/api/serrana/chat', (route) => {
+    attempts += 1;
+    if (attempts === 1) return; // Keep the first request pending until the user stops it.
+    return route.fulfill({ status: 503, json: { error: 'Serrana no pudo conectarse.' } });
+  });
+  await page.goto('/lugares/cerro-arequita/');
+  await page.locator('button[data-serrana-open][data-serrana-place-id="1"]').first().click();
+  await expect(page.locator('html')).toHaveAttribute('data-text-size', '200');
+  const dialog = page.getByRole('dialog', { name: 'Serrana', exact: true });
+  const question = dialog.getByRole('textbox', { name: 'Tu pregunta para Serrana' });
+  const send = dialog.getByRole('button', { name: 'Enviar', exact: true });
+  const reading = dialog.locator('.serrana-reading');
+  const research = dialog.locator('.serrana-research');
+  await question.fill('¿Qué rocas hay en Arequita?');
+  await send.click();
+  await expect.poll(() => attempts).toBe(1);
+  await expect(reading).toBeVisible();
+  await expect(research).toBeInViewport({ ratio: 0.98 });
+  await expect(reading.locator('.serrana-reading-frame--page')).toHaveCSS(
+    'animation-name',
+    'serrana-turn-page',
+  );
+  await expect(research.locator('.serrana-research-grid span').first()).toHaveCSS(
+    'animation-name',
+    'serrana-search-tile',
+  );
+  await dialog.getByRole('button', { name: 'Detener' }).click();
+  await expect(research).toHaveCount(0);
+  await expect(reading).toBeHidden();
+  await expect(question).toHaveValue('¿Qué rocas hay en Arequita?');
+  await send.click();
+  await expect(dialog.getByRole('alert')).toContainText('Serrana no pudo conectarse.');
+  await expect(research).toHaveCount(0);
+  await expect(reading).toBeHidden();
 });
 
 test('Serrana toma el contexto de la ficha en el recorrido 3D y deja volver a ella', async ({

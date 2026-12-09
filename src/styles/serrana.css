@@ -175,6 +175,8 @@
 }
 
 .serrana-stage {
+  position: relative;
+  isolation: isolate;
   width: min(100%, 19rem, 39dvh);
   aspect-ratio: 1;
   padding: 9px;
@@ -184,6 +186,23 @@
   box-shadow:
     0 0 0 8px #d6e8ba16,
     0 14px 52px #091e19b0;
+}
+
+.serrana-avatar[data-state='thinking'] .serrana-stage {
+  border-color: var(--serrana-gold);
+  box-shadow:
+    0 0 0 6px #ebcf8940,
+    0 14px 52px #091e19b0;
+}
+
+.serrana-avatar[data-state='thinking'] .serrana-stage::after {
+  position: absolute;
+  z-index: -1;
+  inset: -7px;
+  border: 1px solid #ebcf89a3;
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
 }
 
 .serrana-portrait {
@@ -206,6 +225,44 @@
   object-fit: contain;
 }
 
+.serrana-reading,
+.serrana-reading-frame {
+  position: absolute;
+  inset: 0;
+}
+
+.serrana-reading {
+  visibility: hidden;
+}
+
+.serrana-avatar[data-state='thinking'] .serrana-reading {
+  visibility: visible;
+}
+
+/* Each quadrant is one pose. The turning page is layered over the reading pose. */
+.serrana-reading-frame {
+  background-image: var(--serrana-reading-art);
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+}
+
+.serrana-reading-frame--glasses {
+  background-position: left top;
+  opacity: 0;
+}
+
+.serrana-reading-frame--closed {
+  background-position: right top;
+  opacity: 0;
+}
+
+.serrana-reading-frame--page {
+  background-position: right bottom;
+  mask-image: linear-gradient(transparent 53%, #000 65%);
+  opacity: 0;
+}
+
 .serrana-avatar > p {
   display: flex;
   align-items: center;
@@ -225,9 +282,8 @@
   box-shadow: 0 0 0 4px #b6db8d23;
 }
 
-.serrana-avatar[data-state='thinking'] > p > span {
-  background: var(--serrana-gold);
-  box-shadow: 0 0 0 4px #ebcd872b;
+.serrana-avatar[data-state='thinking'] > p {
+  visibility: hidden;
 }
 
 .serrana-chat {
@@ -344,6 +400,150 @@
 
 .serrana-message-text > * + * {
   margin-top: 0.5em;
+}
+
+.serrana-message--research {
+  margin-block-end: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.serrana-message--research > .serrana-message-name {
+  display: none;
+}
+
+.serrana-log:has(.serrana-message--research) {
+  min-height: max(5.25em, 104px);
+}
+
+.serrana-research {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.65rem, 2vw, 1rem);
+  padding: clamp(0.65rem, 2vw, 0.9rem);
+  border: 1px solid #355d46;
+  border-radius: 12px 12px 12px 4px;
+  background:
+    linear-gradient(90deg, #173a2bed, #173a2b80 44%, transparent 100%),
+    repeating-radial-gradient(
+      ellipse at 100% 160%,
+      transparent 0 12px,
+      #e6d69e38 13px 14px,
+      transparent 15px 22px
+    ),
+    linear-gradient(110deg, #153728, #244f3b);
+  box-shadow: 0 6px 18px #183b2a24;
+  color: #fff9e9;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.serrana-research-grid {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  width: min(3.35rem, 54px);
+  aspect-ratio: 1;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid #bad29d75;
+  border-radius: 9px;
+  background: linear-gradient(160deg, #688d5a60, #122d24);
+  transform: rotate(-7deg);
+}
+
+.serrana-research-grid > span {
+  border-radius: 2px;
+  background: linear-gradient(145deg, #f5dfa1, #9dbb71 58%, #5d8758);
+  box-shadow:
+    inset 0 1px #fff3c79e,
+    0 2px 3px #0c241b;
+  opacity: 0.68;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .serrana-avatar[data-state='thinking'] .serrana-stage::after {
+    animation: serrana-reading-halo 2.8s ease-out infinite;
+  }
+
+  .serrana-avatar[data-state='thinking'] .serrana-reading {
+    animation: serrana-reading-enter 220ms ease-out both;
+  }
+
+  .serrana-avatar[data-state='thinking'] .serrana-reading-frame--glasses {
+    animation: serrana-reading-pose 760ms ease-in-out both;
+  }
+
+  .serrana-avatar[data-state='thinking'] .serrana-reading-frame--closed {
+    animation: serrana-reading-pose 1.48s ease-in-out both;
+  }
+
+  .serrana-avatar[data-state='thinking'] .serrana-reading-frame--page {
+    animation: serrana-turn-page 2.7s 320ms ease-in-out infinite both;
+  }
+
+  .serrana-research-grid > span {
+    animation: serrana-search-tile 2.1s calc(var(--serrana-step) * 150ms) ease-in-out infinite;
+  }
+}
+
+@keyframes serrana-reading-halo {
+  0% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes serrana-reading-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes serrana-reading-pose {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes serrana-turn-page {
+  0%,
+  52%,
+  100% {
+    clip-path: inset(82% 0 0);
+    opacity: 0;
+  }
+  69%,
+  76% {
+    clip-path: inset(53% 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes serrana-search-tile {
+  0%,
+  58%,
+  100% {
+    opacity: 0.58;
+    transform: translateY(0);
+  }
+  28% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.06);
+  }
 }
 
 .serrana-sources {
@@ -498,10 +698,17 @@
     background: #f9f6ed;
   }
   .serrana-stage {
-    width: 60px;
+    width: clamp(60px, 23vw, 86px);
     padding: 3px;
     box-shadow: none;
     border-color: #93aa88;
+  }
+  .serrana-avatar[data-state='thinking'] .serrana-stage {
+    border-color: #9a793f;
+    box-shadow: 0 0 0 3px #b892453d;
+  }
+  .serrana-avatar[data-state='thinking'] .serrana-stage::after {
+    inset: -3px;
   }
   .serrana-avatar > p {
     display: none;
@@ -558,6 +765,31 @@
   .serrana-header p {
     display: none;
   }
+  html[data-text-size] .serrana-header {
+    padding-inline: 6px 8px;
+  }
+  html[data-text-size] .serrana-avatar {
+    padding-inline: 8px 5px;
+  }
+  html[data-text-size] .serrana-stage {
+    width: min(20vw, 74px);
+  }
+  html[data-text-size] .serrana-research {
+    gap: 10px;
+    padding: 10px;
+  }
+  html[data-text-size] .serrana-research-grid {
+    width: 44px;
+  }
+}
+
+@media (max-width: 620px), (max-height: 520px) {
+  html[data-text-size] .serrana-form:has([data-serrana-stop]:not([hidden])) textarea {
+    height: calc(1.35em + 20px);
+  }
+  html[data-text-size] .serrana-form:has([data-serrana-stop]:not([hidden])) textarea::placeholder {
+    color: transparent;
+  }
 }
 
 @media (max-height: 430px) and (min-width: 621px) {
@@ -571,6 +803,22 @@
 }
 
 @media (max-height: 520px) and (min-width: 621px) {
+  html[data-text-size] .serrana-header {
+    padding-block: 8px;
+  }
+  html[data-text-size] .serrana-header p {
+    display: none;
+  }
+  html[data-text-size] .serrana-chat {
+    gap: 8px;
+    padding-block: 10px;
+  }
+  html[data-text-size] .serrana-research {
+    padding: 10px;
+  }
+  html[data-text-size] .serrana-log:has(.serrana-message--research) {
+    min-height: max(3.6em, 96px);
+  }
   html[data-text-size] .serrana-avatar {
     grid-template-rows: minmax(0, 1fr) auto;
     align-items: center;

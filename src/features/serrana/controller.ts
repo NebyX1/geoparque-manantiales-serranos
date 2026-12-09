@@ -151,6 +151,7 @@ export function initSerrana(c: PageContext) {
     dialog.querySelector<T>(`[data-serrana-${part}]`)!;
   const log = find<HTMLDivElement>('log');
   const welcome = find<HTMLDivElement>('welcome');
+  const research = find<HTMLTemplateElement>('research');
   const form = find<HTMLFormElement>('form');
   const question = dialog.querySelector<HTMLTextAreaElement>('textarea')!;
   const send = find<HTMLButtonElement>('send');
@@ -208,7 +209,9 @@ export function initSerrana(c: PageContext) {
     reset.hidden = false;
     showError();
     addMessage('user', message);
-    const answer = addMessage('assistant', 'Consultando la guía…');
+    const answer = addMessage('assistant', '');
+    answer.message.classList.add('serrana-message--research');
+    answer.content.append(research.content.cloneNode(true));
     status.textContent = 'Serrana está consultando la guía.';
     avatar.update('thinking');
     busy(true);
@@ -235,20 +238,18 @@ export function initSerrana(c: PageContext) {
 
     function finish() {
       if (active !== controller || !sources) return;
-      if (text.trim()) {
-        formatReply(answer.content, text);
-        appendSources(answer.message, sources);
-        history = recentTurns([
-          ...history,
-          { role: 'user', content: message },
-          { role: 'assistant', content: text },
-        ]);
-        status.textContent = 'Respuesta de Serrana disponible en la conversación.';
-      } else {
-        answer.message.remove();
-        if (!question.value) question.value = message;
-        showError(connectionError);
+      if (!text.trim()) {
+        fail(connectionError);
+        return;
       }
+      formatReply(answer.content, text);
+      appendSources(answer.message, sources);
+      history = recentTurns([
+        ...history,
+        { role: 'user', content: message },
+        { role: 'assistant', content: text },
+      ]);
+      status.textContent = 'Respuesta de Serrana disponible en la conversación.';
       active = undefined;
       busy(false);
       avatar.update('ready');
@@ -280,11 +281,14 @@ export function initSerrana(c: PageContext) {
         signal: controller.signal,
       });
       sources = await receive(response, (delta) => {
-        if (controller.signal.aborted || active !== controller) return;
-        if (!text) answer.content.textContent = '';
+        if (controller.signal.aborted || active !== controller || (!text && !delta.trim())) return;
+        if (!text) {
+          answer.message.classList.remove('serrana-message--research');
+          answer.content.replaceChildren();
+          avatar.update('answering');
+        }
         text += delta;
         pending += delta;
-        avatar.update('answering');
         avatar.talk(delta);
         if (!revealing) {
           revealing = true;

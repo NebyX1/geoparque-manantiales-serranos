@@ -146,7 +146,14 @@ export function createAvatar(container: HTMLElement) {
   }
 
   function canMove() {
-    return active && !media.matches && !document.hidden && image.complete && image.naturalWidth > 0;
+    return (
+      active &&
+      container.dataset.state !== 'thinking' &&
+      !media.matches &&
+      !document.hidden &&
+      image.complete &&
+      image.naturalWidth > 0
+    );
   }
 
   function draw(tilt: number, nod: number, blink: number, mouth: number, smile = 0) {
@@ -245,6 +252,7 @@ export function createAvatar(container: HTMLElement) {
           ? 'Consultando la guía'
           : 'Respondiendo';
     label.lastChild!.textContent = text;
+    if (value === 'thinking') stopMotion();
     if (value === 'ready') {
       const now = performance.now();
       if (active && now < speaksUntil) {
