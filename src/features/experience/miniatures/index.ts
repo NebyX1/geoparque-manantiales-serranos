@@ -280,6 +280,20 @@ export async function createMiniature(id: number): Promise<THREE.Group> {
   content.scale.multiplyScalar(scale);
   content.position.set(-center.x * scale, -bounds.min.y * scale, -center.z * scale);
   frame.add(content);
+  if (id === 52) {
+    try {
+      const { addLagunaCrows } = await import('./wildlife/laguna-crows');
+      const crows = addLagunaCrows(frame, size.clone().multiplyScalar(scale));
+      const updateLandscape = model.update;
+      model.update = (time) => {
+        updateLandscape?.(time);
+        crows.update(time);
+      };
+    } catch (cause) {
+      disposeMiniature(frame);
+      throw new Error('No se pudieron preparar los cuervos de la laguna.', { cause });
+    }
+  }
   const metadata: MiniatureMetadata = {
     id,
     representation,

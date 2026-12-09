@@ -23,6 +23,7 @@ for (const subject of [
   { id: 1, search: 'Arequita', title: 'el río Santa Lucía junto al Arequita' },
   { id: 9, search: 'Stewart', title: 'el agua y los peces de Stewart Vargas' },
   { id: 14, search: 'Penitente', title: 'la cascada y los peces del Penitente' },
+  { id: 52, search: 'Laguna de los Cuervos', title: 'el vuelo de los cuervos de la Laguna' },
 ]) {
   test(`${subject.title} se anima y respeta pausa y movimiento reducido`, async ({ page }) => {
     test.setTimeout(65_000);
