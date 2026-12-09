@@ -1124,6 +1124,86 @@
       "width": 533,
       "height": 400,
       "sha256": "43fa092ac5c205cb87c8ee4ce8376c6e07d8541504dc678d34d5376962b961ad"
+    },
+    "geological-story/motifs/fuego.webp": {
+      "decision": "editada",
+      "observation": "Cristales, afloramientos de roca volcánica y pequeñas formas del relieve para el capítulo de Arequita. Trazo y transparencia revisados al 100 %, en escritorio y en móvil.",
+      "treatment": "Exportación WebP de 512 × 512 px con alfa. Imagen decorativa repetida detrás del contenido, con contraste atenuado en la zona de lectura y variantes 1× y 2×.",
+      "reviewedAt": "2026-12-08",
+      "width": 512,
+      "height": 512,
+      "sha256": "7794858d59b2d1ce48f0d62b8dfd2adc3eacc0e2e8b195c096aab846c00edb9a",
+      "source": "Ilustración editorial original para los cuatro capítulos del paisaje."
+    },
+    "geological-story/motifs/fuego@2x.webp": {
+      "decision": "editada",
+      "observation": "Cristales, afloramientos de roca volcánica y pequeñas formas del relieve para el capítulo de Arequita. Trazo y transparencia revisados al 100 %, en escritorio y en móvil.",
+      "treatment": "Exportación WebP de 1024 × 1024 px con alfa. Imagen decorativa repetida detrás del contenido, con contraste atenuado en la zona de lectura y variantes 1× y 2×.",
+      "reviewedAt": "2026-12-08",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "0606d7a6602f82f25b08234c68543c47123fe16d5393a74d78dd45f26048888b",
+      "source": "Ilustración editorial original para los cuatro capítulos del paisaje."
+    },
+    "geological-story/motifs/tierra.webp": {
+      "decision": "editada",
+      "observation": "Pliegues, bloques fracturados y curvas del terreno para los movimientos de la corteza en Aguas Blancas. Trazo y transparencia revisados al 100 %, en escritorio y en móvil.",
+      "treatment": "Exportación WebP de 512 × 512 px con alfa. Imagen decorativa repetida detrás del contenido, con contraste atenuado en la zona de lectura y variantes 1× y 2×.",
+      "reviewedAt": "2026-12-08",
+      "width": 512,
+      "height": 512,
+      "sha256": "2cbd42307344feda7c29cae15d215122cb9c1f0d12f4dacd3eeeae385438d53b",
+      "source": "Ilustración editorial original para los cuatro capítulos del paisaje."
+    },
+    "geological-story/motifs/tierra@2x.webp": {
+      "decision": "editada",
+      "observation": "Pliegues, bloques fracturados y curvas del terreno para los movimientos de la corteza en Aguas Blancas. Trazo y transparencia revisados al 100 %, en escritorio y en móvil.",
+      "treatment": "Exportación WebP de 1024 × 1024 px con alfa. Imagen decorativa repetida detrás del contenido, con contraste atenuado en la zona de lectura y variantes 1× y 2×.",
+      "reviewedAt": "2026-12-08",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "5816abf5eb83630a3d72d20601547d9233e4876d25e333ced2deaae04f1b38eb",
+      "source": "Ilustración editorial original para los cuatro capítulos del paisaje."
+    },
+    "geological-story/motifs/oceanos.webp": {
+      "decision": "editada",
+      "observation": "Ondas, gotas, granos y capas de sedimentos para el mar antiguo del capítulo de Parque de Minas. Trazo y transparencia revisados al 100 %, en escritorio y en móvil.",
+      "treatment": "Exportación WebP de 512 × 512 px con alfa. Imagen decorativa repetida detrás del contenido, con contraste atenuado en la zona de lectura y variantes 1× y 2×.",
+      "reviewedAt": "2026-12-08",
+      "width": 512,
+      "height": 512,
+      "sha256": "d0cf05646e06aa6d85b6726a1b69eaac2dfcb9103cdcafc2f3be19db14c577fd",
+      "source": "Ilustración editorial original para los cuatro capítulos del paisaje."
+    },
+    "geological-story/motifs/oceanos@2x.webp": {
+      "decision": "editada",
+      "observation": "Ondas, gotas, granos y capas de sedimentos para el mar antiguo del capítulo de Parque de Minas. Trazo y transparencia revisados al 100 %, en escritorio y en móvil.",
+      "treatment": "Exportación WebP de 1024 × 1024 px con alfa. Imagen decorativa repetida detrás del contenido, con contraste atenuado en la zona de lectura y variantes 1× y 2×.",
+      "reviewedAt": "2026-12-08",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "6f4020d0993a9259ac3b6b2d161b61c3ffb500ee000bfd8f70e500f6ed8199f3",
+      "source": "Ilustración editorial original para los cuatro capítulos del paisaje."
+    },
+    "geological-story/motifs/vida.webp": {
+      "decision": "editada",
+      "observation": "Hojas, brotes, aves y agua entre las rocas para el manantial y el bosque de Reserva Salus. Trazo y transparencia revisados al 100 %, en escritorio y en móvil.",
+      "treatment": "Exportación WebP de 512 × 512 px con alfa. Imagen decorativa repetida detrás del contenido, con contraste atenuado en la zona de lectura y variantes 1× y 2×.",
+      "reviewedAt": "2026-12-08",
+      "width": 512,
+      "height": 512,
+      "sha256": "05bae32a7b4b78168b9270f088f6eda3d9833ea80cadb3023a83f34f459233e4",
+      "source": "Ilustración editorial original para los cuatro capítulos del paisaje."
+    },
+    "geological-story/motifs/vida@2x.webp": {
+      "decision": "editada",
+      "observation": "Hojas, brotes, aves y agua entre las rocas para el manantial y el bosque de Reserva Salus. Trazo y transparencia revisados al 100 %, en escritorio y en móvil.",
+      "treatment": "Exportación WebP de 1024 × 1024 px con alfa. Imagen decorativa repetida detrás del contenido, con contraste atenuado en la zona de lectura y variantes 1× y 2×.",
+      "reviewedAt": "2026-12-08",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "d5d94204d23f67b7dce101280d487abdf79f87a792db1bc59396d68aa03399ee",
+      "source": "Ilustración editorial original para los cuatro capítulos del paisaje."
     }
   }
 }

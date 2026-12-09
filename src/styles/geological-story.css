@@ -80,6 +80,13 @@
   min-height: 0;
 }
 .geo-scene {
+  --scene-motif-veil: linear-gradient(
+    90deg,
+    transparent,
+    var(--scene-bg) 13%,
+    var(--scene-bg) 35%,
+    transparent 54%
+  );
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -88,29 +95,70 @@
   background: var(--scene-bg);
   color: var(--scene-ink);
 }
+.geo-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: var(--scene-motif-veil), var(--scene-motif);
+  background-repeat: no-repeat, repeat;
+  background-position:
+    center,
+    center top;
+  background-size:
+    100% 100%,
+    clamp(320px, 34vw, 512px) auto;
+  opacity: 0.34;
+  pointer-events: none;
+}
+@supports (background-image: image-set(url('') 1x)) {
+  .geo-scene::before {
+    background-image:
+      var(--scene-motif-veil), image-set(var(--scene-motif) 1x, var(--scene-motif-2x) 2x);
+  }
+}
 .geo-scene:nth-child(1) {
   --scene-bg: #214c63;
   --scene-ink: #f2faf7;
   --scene-accent: #dcec8d;
   --scene-art: #8ac2b6;
+  --scene-motif: url('../assets/images/geological-story/motifs/fuego.webp');
+  --scene-motif-2x: url('../assets/images/geological-story/motifs/fuego@2x.webp');
 }
 .geo-scene:nth-child(2) {
   --scene-bg: #deb88a;
   --scene-ink: #173d51;
   --scene-accent: #173d51;
   --scene-art: #f3e4ac;
+  --scene-motif: url('../assets/images/geological-story/motifs/tierra.webp');
+  --scene-motif-2x: url('../assets/images/geological-story/motifs/tierra@2x.webp');
 }
 .geo-scene:nth-child(3) {
   --scene-bg: #1a587a;
   --scene-ink: #f2faf7;
   --scene-accent: #b5e5df;
   --scene-art: #66a9bf;
+  --scene-motif: url('../assets/images/geological-story/motifs/oceanos.webp');
+  --scene-motif-2x: url('../assets/images/geological-story/motifs/oceanos@2x.webp');
 }
 .geo-scene:nth-child(4) {
   --scene-bg: #3e6740;
   --scene-ink: #f2faf7;
   --scene-accent: #e0ec9b;
   --scene-art: #a2d173;
+  --scene-motif: url('../assets/images/geological-story/motifs/vida.webp');
+  --scene-motif-2x: url('../assets/images/geological-story/motifs/vida@2x.webp');
+}
+@media (max-width: 999px) {
+  .geo-scene {
+    --scene-motif-veil: linear-gradient(
+      90deg,
+      transparent,
+      var(--scene-bg) 18%,
+      var(--scene-bg) 82%,
+      transparent
+    );
+  }
 }
 .geo-scene-inner {
   max-width: 1512px;
