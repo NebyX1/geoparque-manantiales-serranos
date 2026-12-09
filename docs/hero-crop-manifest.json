@@ -8,8 +8,8 @@
       "width": 1717,
       "height": 2160
     },
-    "bytes": 4295798,
-    "sha256": "6f536c3b6dc7287cb0c5beabed9c956ea48bbc08fb7f5b70740e350199b07bf7",
+    "bytes": 3260266,
+    "sha256": "a0e909fb9c5a793680307bfc40403b7eaac864e445104d0655299b4988617f5e",
     "pixelsPreserved": true
   },
   {
@@ -21,8 +21,8 @@
       "width": 1717,
       "height": 2160
     },
-    "bytes": 3585636,
-    "sha256": "1e6d1e70bcaaf9f29c6054aad5654ede28077aa38d79c8e4d2e08b19414becc8",
+    "bytes": 2722728,
+    "sha256": "208680db7c8960d2cd79f1606c9774c13fdd510d489b42dccd8987505d9d5feb",
     "pixelsPreserved": true
   },
   {
@@ -42,13 +42,13 @@
     "original": "src/assets/images/hero/parque-cover.webp",
     "path": "src/assets/images/hero/mobile/parque.webp",
     "crop": {
-      "left": 1444,
+      "left": 154,
       "top": 0,
-      "width": 1717,
+      "width": 2880,
       "height": 2160
     },
-    "bytes": 4242604,
-    "sha256": "ab0bbf9b063a903f789c8020f5784f1eea43857d635f4cb7901842b8047c6ed4",
+    "bytes": 5899854,
+    "sha256": "d4306e91c022bc1041a2c8bc0390d4b42ec1487bffec0f58dbc484d4a1acf917",
     "pixelsPreserved": true
   }
 ]

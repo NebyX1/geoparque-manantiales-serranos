@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { places, canonicalPlaces } from '../../src/data/geosites';
 import { circuits } from '../../src/data/circuits';
 import { articles } from '../../src/data/stories';
@@ -90,7 +91,8 @@ describe('contenido canónico', () => {
     for (const entry of manifest) {
       const source = sharp(entry.original);
       const { width, height } = await source.metadata();
-      const crop = heroCrop(width, height);
+      const key = basename(entry.path, '.webp');
+      const crop = heroCrop(width, height, key);
       expect(entry.crop).toEqual(crop);
       const original = await source.extract(crop).raw().toBuffer();
       const derived = await sharp(entry.path).raw().toBuffer();
@@ -102,8 +104,9 @@ describe('contenido canónico', () => {
       ] as const) {
         const visibleWidth = (frameWidth * height) / frameHeight;
         expect(visibleWidth).toBeLessThanOrEqual(crop.width);
-        const originalLeft = (width - visibleWidth) * 0.68;
-        const croppedLeft = crop.left + (crop.width - visibleWidth) * 0.68;
+        const position = key === 'parque' ? 0.16 : 0.68;
+        const originalLeft = (width - visibleWidth) * position;
+        const croppedLeft = crop.left + (crop.width - visibleWidth) * position;
         expect(Math.abs(originalLeft - croppedLeft)).toBeLessThanOrEqual(0.5);
       }
     }

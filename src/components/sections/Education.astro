@@ -1,5 +1,6 @@
 ---
 import Photo from '../brand/Photo.astro';
+import PaperLandscape from '../brand/PaperLandscape.astro';
 import { learningActivities } from '../../data/environment';
 import { photoForAsset } from '../../data/place-photos';
 const landscape = photoForAsset('escuela')!;
@@ -7,7 +8,8 @@ const landscape = photoForAsset('escuela')!;
 
 <section aria-labelledby="education-title" class="section education" id="aprender">
   <div class="section-inner education-box">
-    <div class="education-text">
+    <div class="education-text education-note paper-panel">
+      <PaperLandscape variant="hills" />
       <div class="eyebrow">Geoeducación y comunidad</div>
       <h2 class="display" id="education-title">
         Un aula.

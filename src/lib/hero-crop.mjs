@@ -5,13 +5,15 @@ export const heroFiles = {
   parque: 'parque-cover',
 };
 
-// CSS uses object-position: 68% 50% at widths <= 620px, with a minimum
-// hero height of 780px (745px only below 359px). This full-height crop
-// includes every pixel visible in that range and preserves that position.
-export function heroCrop(width, height) {
-  const croppedWidth = Math.min(width, Math.ceil((height * 620) / 780));
+// The native height preserves detail at higher densities. Parque uses the
+// carousel's mobile aspect ratio to keep the whole tower in the frame.
+export function heroCrop(width, height, key) {
+  const isParque = key === 'parque';
+  const ratio = isParque ? 4 / 3 : 620 / 780;
+  const croppedWidth = Math.min(width, Math.ceil(height * ratio));
+  const position = isParque ? 0.16 : 0.68;
   return {
-    left: Math.round((width - croppedWidth) * 0.68),
+    left: Math.round((width - croppedWidth) * position),
     top: 0,
     width: croppedWidth,
     height,

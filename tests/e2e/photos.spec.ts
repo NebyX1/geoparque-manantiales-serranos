@@ -230,6 +230,23 @@ test('las fichas comunes muestran la imagen identificada, su fuente y el tipo de
   }
 });
 
+test('Aguas Blancas presenta la foto de contexto regional con su pie y crédito', async ({
+  page,
+}) => {
+  const contextPhoto = photoForAsset('aguas-contexto-2526')!;
+  await page.goto('/lugares/campamento-aguas-blancas/');
+  await expect(page.locator('.detail-hero img')).toHaveAttribute(
+    'data-photo-key',
+    photoForDisplay(23).key,
+  );
+  const figure = page.locator('#paisaje-regional');
+  await expect(figure.locator('figcaption')).toContainText('imagen de contexto regional');
+  const image = figure.locator('img');
+  await expect(image).toHaveAttribute('data-photo-key', contextPhoto.key);
+  await expectImageProfile(image, 'editorial');
+  await expect(figure.getByRole('link')).toHaveAttribute('href', photoAuditUrl(contextPhoto));
+});
+
 test('las portadas de ficha respetan su marco en la página y la vista rápida', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const [path, scope, placeId] of [

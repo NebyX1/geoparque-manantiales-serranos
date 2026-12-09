@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-14",
+  "reviewedAt": "2026-12-09",
   "photos": {
     "gms-02": {
       "decision": "detalle de archivo",
@@ -39,13 +39,14 @@
       "sha256": "27346cc31a52b4bf42d3fe1f7c0e438b4388b4ccb96ab7f038d26298db37cf03"
     },
     "gms-08": {
+      "observation": "El perfil y la distribución general de la roca y el monte coinciden con la postal y el TIFF. El original impreso tenía sombras cerradas y pérdida de definición al 100 %.",
       "decision": "editada",
-      "observation": "Grietas y piedra conservan contraste real. Se distingue el borde sombreado y la transición hacia el monte sin crear bordes dobles.",
-      "treatment": "Calentar apenas roca gris, abrir medios y fijar foco en fracturas. Segunda curva de medios, confirmada en franja 2145×650 y 4:5; preservar geometría de IDE.",
-      "sourceWidth": 3840,
-      "sourceHeight": 2160,
-      "cardFocus": 0.53,
-      "sha256": "92e784f2f22a3832635d4433b8aa3843a03c90759c6f521d7d02b168b5a11481"
+      "treatment": "Restauración editorial con ImageGen, verificación independiente contra la referencia y exportación sRGB en WebP. La referencia queda disponible en créditos.",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "cardFocus": 0.69,
+      "coverPosition": [50, 39],
+      "sha256": "e5fc13e4c861851f50623817278be238863a8cb57e1d64a544a37769d34f2ea7"
     },
     "gms-09": {
       "decision": "detalle de archivo",
@@ -69,14 +70,14 @@
       "sha256": "2f161a8e8d198f9a409815ab3be0ec19b055d354121c7b8094bf7e1f2e686078"
     },
     "gms-11": {
-      "decision": "editada",
-      "observation": "Recuperada textura discreta bajo el techo y con visibilidad del encuentro de ventanas, paja y madera. La sombra conserva su función.",
-      "treatment": "Bajar el contraste de luz dura sin borrar grano, y centrar tarjeta y ficha hacia el pilar y el techo.",
-      "sourceWidth": 4320,
-      "sourceHeight": 3240,
-      "cardFocus": 0.55,
-      "coverPosition": [50, 34],
-      "sha256": "15ae599d8710c3513d2f6180056582be1ff65466cc6ec881c11f2a5d44a1ee4f"
+      "observation": "La toma nueva muestra tanto la galería acristalada como el afloramiento bajo el edificio. Las líneas de la carpintería y la piel de la piedra se distinguen a tamaño de publicación.",
+      "decision": "sustituida",
+      "treatment": "Encuadre proporcional, revisión de detalle, color y luz. Conversión sRGB y WebP de 1920 × 1080.",
+      "sourceWidth": 6016,
+      "sourceHeight": 4016,
+      "cardFocus": 0.54,
+      "coverPosition": [50, 44],
+      "sha256": "2596a981583be8aecba92dd168445bfc3cb8cb2a1645a69387ecc913ce29eb2d"
     },
     "gms-12": {
       "decision": "editada",
@@ -97,12 +98,14 @@
       "sha256": "d5be4b7e55d81d2afe6167a5ea8b9401a93388ffdd3d7b20dde6d695f7d8e7c5"
     },
     "gms-14": {
-      "decision": "conservada",
-      "observation": "Salto y hendiduras se leen en foto panorámica y tarjeta, con blanco de agua moderado y detalle real de vetas.",
-      "treatment": "Mantener montaje y crédito.",
-      "sourceWidth": 3024,
-      "sourceHeight": 2201,
-      "sha256": "ae49f57ef568242cfa11ad22c07cbbf0d81707fb9c27c0e83b9c2ed9c750ac2e"
+      "observation": "La piedra y el monte ganan lectura respecto a la toma anterior. El recorte conserva el tramo de agua a la derecha del paredón.",
+      "decision": "sustituida",
+      "treatment": "Encuadre proporcional, revisión de detalle, color y luz. Conversión sRGB y WebP de 1920 × 1080.",
+      "sourceWidth": 3252,
+      "sourceHeight": 2160,
+      "cardFocus": 0.69,
+      "coverPosition": [50, 60],
+      "sha256": "0f4e996eb1564333a17d5f647b83a0bac65c31d3b64b020b6ad8cba2549b7ab7"
     },
     "gms-15": {
       "decision": "conservada",
@@ -341,13 +344,14 @@
       "sha256": "c45030ffabb91a6b8ef230052a6701eaa9e6b907213bfd09c23a2e0633923838"
     },
     "gms-46": {
-      "decision": "conservada",
-      "observation": "La silueta del monumento conserva forma y borde contra nubes cálidas. Se distingue el caballo entero en tarjeta.",
-      "treatment": "Mantener sombras oscuras de contraluz y dirección de foco.",
-      "sourceWidth": 2200,
-      "sourceHeight": 1291,
-      "cardFocus": 0.31,
-      "sha256": "51743aa8bc3de4e1ba625a73ed12bc205efe43327bbfdf614bbc1b98a9280f45"
+      "observation": "Se conserva la silueta intencional y el contraste cálido del atardecer. El original tiene más detalle en los contornos y en los gradientes del cielo.",
+      "decision": "sustituida",
+      "treatment": "Encuadre proporcional, revisión de detalle, color y luz. Conversión sRGB y WebP de 1920 × 1080.",
+      "sourceWidth": 3252,
+      "sourceHeight": 2160,
+      "cardFocus": 0.37,
+      "coverPosition": [50, 57],
+      "sha256": "a0e32733addd58bf1bf657e014b2ddc2269ee2427027f6835f104563417d62ca"
     },
     "gms-47": {
       "decision": "editada",
@@ -367,15 +371,14 @@
       "sha256": "c36d29fa3764e8aef512c74ce0a13e06c25a710ee84ca4923ae3f0385e51e928"
     },
     "gms-51-restored": {
+      "observation": "Los troncos, las piedras y el sendero corresponden a una captura directa. La sombra de la copa y los claros del suelo son parte de la luz de la toma.",
       "decision": "sustituida",
-      "observation": "La luz entre las copas ilumina las raíces sin empastar el suelo. El recorte conserva el contacto entre el tronco y los bloques.",
-      "treatment": "Publicar la variante seleccionada en WebP con recorte proporcional y el color de la entrega original. Mantener la referencia en créditos.",
-      "sourceWidth": 533,
-      "sourceHeight": 400,
-      "cardFocus": 0.52,
-      "coverPosition": [50, 56],
-      "cardPositionY": 56,
-      "sha256": "cfa42b93fca7f73005811359744dc87bb688571b9d35f4f761f3d17eb86355cb"
+      "treatment": "Encuadre proporcional, revisión de detalle, color y luz. Conversión sRGB y WebP de 1920 × 1080.",
+      "sourceWidth": 3252,
+      "sourceHeight": 2160,
+      "cardFocus": 0.58,
+      "coverPosition": [50, 48],
+      "sha256": "80d132dc6fac342289bc9cc655d2eec3b811ddac84fa0e84c52a32ae8d444fb8"
     },
     "gms-53": {
       "decision": "sustituida",
@@ -388,15 +391,15 @@
       "sha256": "ea17ec089c65c82b8b760af9e973db07a107fa818cfae55584a49c1c6fb6bb83"
     },
     "gms-54": {
-      "decision": "editada",
-      "observation": "La cañada, el embalse y las casas mantienen su luz y encuadre. El monte por encima del embalse se ve sin la columna de humo ni su estela.",
-      "treatment": "Integrar el retoque localizado en el WebP de Villa Serrana. El color y los píxeles del encuadre fuera del área retocada se conservan.",
+      "decision": "sustituida",
+      "observation": "La panorámica de Marcelo Campi conserva el contorno estrecho del embalse, el camino, los techos y la textura original de la ladera al tamaño de ficha.",
+      "treatment": "Sustituir la reconstrucción por el archivo fotográfico original. Ajustar color y contraste a partir de la prueba tonal de ImageGen y encuadrar el conjunto hacia las casas en móvil.",
       "sourceWidth": 2560,
       "sourceHeight": 1438,
       "cardFocus": 0.755,
-      "coverPosition": [50, 20],
       "cardPositionY": 39,
-      "sha256": "b76a7d2af2fc0fee5c7f33dc727a3d50487f72db962d493b44970caa670b5e5e"
+      "coverPosition": [70, 24],
+      "sha256": "358b78cbd0c2f6923500ee8d18b45dbbbc2d7caca2caecc30fca9c49d28d652d"
     },
     "gms-57": {
       "decision": "editada",
@@ -408,24 +411,24 @@
       "sha256": "84dc3278b81efbf0e2aead74a124f735fceb83190e4cc0a97ef968ab070972ba"
     },
     "aguas": {
+      "observation": "El encuadre mantiene sierras, línea de juncos y reflejo con gradientes limpios, tanto en el carrusel como en los capítulos.",
       "decision": "sustituida",
-      "observation": "La toma desde la orilla conserva el horizonte, los juncos y el ritmo del agua con reflejos claros y nubes diferenciadas.",
-      "treatment": "Publicar la variante seleccionada en WebP con recorte proporcional y el color de la entrega original. Mantener la referencia en créditos.",
-      "sourceWidth": 790,
-      "sourceHeight": 445,
-      "cardFocus": 0.59,
-      "coverPosition": [58, 48],
-      "sha256": "bbba940742796049423eb9de6346ed893428f0b0265a9007d31e15937ebf2b79"
+      "treatment": "Encuadre proporcional, revisión de detalle, color y luz. Conversión sRGB y WebP de 1920 × 1080.",
+      "sourceWidth": 3240,
+      "sourceHeight": 2160,
+      "cardFocus": 0.57,
+      "coverPosition": [50, 48],
+      "sha256": "03f77d73c285b28960238a6d13d32dc90e73134329cc088c240dcea3bcb0f4cc"
     },
     "parque-story": {
+      "observation": "La imagen del capítulo muestra la torre y el monte con el detalle de la captura 4K geolocalizada.",
       "decision": "sustituida",
-      "observation": "El encuadre cercano mantiene presentes cubiertas, jardines y piscinas en la ilustración de capítulo.",
-      "treatment": "Publicar la variante seleccionada en WebP con recorte proporcional y el color de la entrega original. Mantener la referencia en créditos.",
-      "sourceWidth": 908,
-      "sourceHeight": 672,
-      "cardFocus": 0.51,
-      "coverPosition": [50, 50],
-      "sha256": "5c4df8d06b5fa532ecb25559a1ce3690ae6f09095b432d3d17ec128c4c6f5f30"
+      "treatment": "Encuadre proporcional y foco hacia el lado de la torre para mantenerla visible en la tarjeta del capítulo. Conversión sRGB y WebP de 1920 × 1080.",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "cardFocus": 0.25,
+      "coverPosition": [8, 43],
+      "sha256": "42a9dcae2585e87e437a8eb6fe50d9f5a99b80f5c1eb254f2bef62a2228c4b24"
     },
     "gms-05-portada": {
       "decision": "sustituida",
@@ -458,25 +461,25 @@
       "sha256": "78daf9c9e28c7fe75e32febf3cac019e5299138d9a6db617e5de9c2f5aecf79f"
     },
     "gms-52-portada": {
+      "observation": "Río, paredón parcial y orillas conservan la geometría, el reflejo y el color de una captura 4K identificada. El pie precisa el tramo que aparece.",
       "decision": "sustituida",
-      "observation": "La selección Arequita 1 recupera el reflejo y el volumen de las copas. El recorte deja el paredón en el tercio superior sin desdibujar la ribera.",
-      "treatment": "Publicar la variante seleccionada en WebP con recorte proporcional y el color de la entrega original. Mantener la referencia en créditos.",
-      "sourceWidth": 884,
-      "sourceHeight": 663,
-      "cardFocus": 0.7,
-      "coverPosition": [50, 72],
+      "treatment": "Encuadre proporcional, revisión de detalle, color y luz. Conversión sRGB y WebP de 1920 × 1080.",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "cardFocus": 0.27,
+      "coverPosition": [50, 50],
       "cardPositionY": 74,
-      "sha256": "81c213f42886f152c631163758167af171d0be90fac04f6aeb60491cc15063f9"
+      "sha256": "ebf8cba85e5704552ebe14a0b85742d038e2d2432822947707dfdd71f8bee59d"
     },
     "gms-01-portada": {
+      "observation": "El recorrido del río y el paredón se distinguen en el panorama y la toma recupera detalle respecto a la restauración anterior.",
       "decision": "sustituida",
-      "observation": "La selección Arequita 2 distingue las capas del monte, las fracturas claras del paredón y las nubes, con detalle visible también en el recorte estrecho.",
-      "treatment": "Publicar la variante seleccionada en WebP con recorte proporcional y el color de la entrega original. Mantener la referencia en créditos.",
-      "sourceWidth": 4320,
-      "sourceHeight": 2432,
-      "cardFocus": 0.62,
-      "coverPosition": [50, 30],
-      "sha256": "27a7aca4e815e9713764bfe5f52c91d89af390e73a4708f9ef32fe6d7168b6f1"
+      "treatment": "Encuadre proporcional, revisión de detalle, color y luz. Conversión sRGB y WebP de 1920 × 1080.",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "cardFocus": 0.43,
+      "coverPosition": [50, 43],
+      "sha256": "49e8690294c8bbdb80b7559ae6f40a2991b11959b2b4a53f38b003776952ed7b"
     },
     "arequita-ribera": {
       "decision": "editada",
@@ -551,13 +554,13 @@
     },
     "gms-17-restored-portada": {
       "decision": "sustituida",
-      "observation": "La vista panorámica separa las cubiertas de teja, las piscinas y la textura del monte; el horizonte aporta profundidad a la portada.",
-      "treatment": "Publicar la variante seleccionada en WebP con recorte proporcional y el color de la entrega original. Mantener la referencia en créditos.",
-      "sourceWidth": 1600,
-      "sourceHeight": 672,
-      "cardFocus": 0.49,
-      "coverPosition": [52, 61],
-      "sha256": "c7d6b04a918890d8052ce0900b8dff8964818a4918236d0272891ca9d4990b38"
+      "observation": "La torre y sus uniones de madera pertenecen al fotograma 4K geolocalizado. Las copas y el valle conservan la textura y la iluminación del registro.",
+      "treatment": "Publicar el fotograma auténtico con corrección moderada de la luz y el color. Encuadrar hacia la torre en ficha y tarjeta.",
+      "sourceWidth": 3840,
+      "sourceHeight": 2160,
+      "cardFocus": 0.26,
+      "coverPosition": [15, 8],
+      "sha256": "1eb03d2e449014334381fdb361a26d5fa0561f66d44f562b8182f99a819bec35"
     },
     "gms-04-portada": {
       "decision": "sustituida",
@@ -638,6 +641,14 @@
       "cardFocus": 0.55,
       "coverPosition": [50, 55],
       "sha256": "6e5419f1b14c0fdaaed95bf2e01636daa0dfe5ce196dfc44554749e8f7bb21b6"
+    },
+    "aguas-contexto-2526": {
+      "decision": "editada",
+      "observation": "El recorte conserva las vetas ocres, las fracturas del paredón, los arbustos y el límite del agua. La ficha identifica la escena como contexto regional.",
+      "treatment": "Recorte nativo de 3024 × 1701 de la toma vertical. Ajuste moderado de sombras y color guiado por la propuesta de ImageGen. Exportación sRGB WebP de 1920 × 1080.",
+      "sourceWidth": 3024,
+      "sourceHeight": 4032,
+      "sha256": "ff560ee031e9171d52d9d56a4b8b41469d94f6d0e3b92f71c78fd2b52a2d4bb3"
     }
   },
   "components": {
@@ -789,44 +800,43 @@
     },
     "hero/aguas-cover.webp": {
       "decision": "sustituida",
-      "observation": "La toma desde la orilla conserva el horizonte, los juncos y el ritmo del agua con reflejos claros y nubes diferenciadas.",
-      "treatment": "Publicar la variante seleccionada en WebP con recorte proporcional y el color de la entrega original. Mantener la referencia en créditos.",
+      "observation": "Se distinguen juncos, reflejos y sierras en la fotografía original rotulada Aguas Blancas.",
+      "treatment": "Variante de portada de la misma toma del catálogo, preparada en sRGB para el perfil panorámico.",
       "width": 3840,
       "height": 2160,
-      "sha256": "37403182b2c9c2d144a2be12da33f642b300a6dde8f05cd69262a992e5e99ac2"
+      "sha256": "8be984b98534b852fbbac5df32d02700ca559a66a953cf92c49756397d7df075"
     },
     "hero/arequita-cover.webp": {
       "decision": "sustituida",
-      "observation": "La selección Arequita 2 distingue las capas del monte, las fracturas claras del paredón y las nubes, con detalle visible también en el recorte estrecho.",
-      "treatment": "Publicar la variante seleccionada en WebP con recorte proporcional y el color de la entrega original. Mantener la referencia en créditos.",
+      "observation": "El paredón y el río aparecen en el fotograma de Arequita identificado en la exposición.",
+      "treatment": "Variante de portada de la misma toma del catálogo, preparada en sRGB para el perfil panorámico.",
       "width": 3840,
       "height": 2160,
-      "sha256": "e08c8334808ef2f7d941e494dd45d2a4f2cef9c9e772987a9dae5d186c387173"
+      "sha256": "3f75db38cb29fd1ac88983cf5d6d5b47fbc165cf7019eb8a3d78e4d62e620f12"
     },
     "hero/mobile/aguas.webp": {
       "decision": "sustituida",
-      "observation": "La toma desde la orilla conserva el horizonte, los juncos y el ritmo del agua con reflejos claros y nubes diferenciadas.",
-      "treatment": "Conservar el recorte móvil de píxeles exactos a partir de la nueva portada de escritorio.",
+      "observation": "Se distinguen juncos, reflejos y sierras en la fotografía original rotulada Aguas Blancas.",
+      "treatment": "Recorte móvil derivado del panorama, con sus píxeles originales y su posición de encuadre.",
       "width": 1717,
       "height": 2160,
-      "sha256": "1e6d1e70bcaaf9f29c6054aad5654ede28077aa38d79c8e4d2e08b19414becc8"
+      "sha256": "208680db7c8960d2cd79f1606c9774c13fdd510d489b42dccd8987505d9d5feb"
     },
     "hero/mobile/arequita-rio.webp": {
       "decision": "sustituida",
-      "observation": "La selección Arequita 2 distingue las capas del monte, las fracturas claras del paredón y las nubes, con detalle visible también en el recorte estrecho.",
-      "treatment": "Conservar el recorte móvil de píxeles exactos a partir de la nueva portada de escritorio.",
+      "observation": "El paredón y el río aparecen en el fotograma de Arequita identificado en la exposición.",
+      "treatment": "Recorte móvil derivado del panorama, con sus píxeles originales y su posición de encuadre.",
       "width": 1717,
       "height": 2160,
-      "sha256": "6f536c3b6dc7287cb0c5beabed9c956ea48bbc08fb7f5b70740e350199b07bf7"
+      "sha256": "a0e909fb9c5a793680307bfc40403b7eaac864e445104d0655299b4988617f5e"
     },
     "hero/mobile/parque.webp": {
       "decision": "sustituida",
-      "observation": "La vista panorámica separa las cubiertas de teja, las piscinas y la textura del monte; el horizonte aporta profundidad a la portada.",
-      "treatment": "Conservar el recorte móvil de píxeles exactos a partir de la nueva portada de escritorio.",
-      "limitacion": "Fuente de video comprimido de 1920×1080, con artefactos visibles al ampliar.",
-      "width": 1717,
+      "observation": "Recorte 4:3 centrado hacia la torre, con cubierta, niveles y vegetación circundante visibles.",
+      "treatment": "Extracción horizontal de la portada sin cambiar su altura ni sus píxeles.",
+      "width": 2880,
       "height": 2160,
-      "sha256": "ab0bbf9b063a903f789c8020f5784f1eea43857d635f4cb7901842b8047c6ed4"
+      "sha256": "d4306e91c022bc1041a2c8bc0390d4b42ec1487bffec0f58dbc484d4a1acf917"
     },
     "hero/mobile/salus.webp": {
       "decision": "editada",
@@ -838,11 +848,11 @@
     },
     "hero/parque-cover.webp": {
       "decision": "sustituida",
-      "observation": "La vista panorámica separa las cubiertas de teja, las piscinas y la textura del monte; el horizonte aporta profundidad a la portada.",
-      "treatment": "Publicar la variante seleccionada en WebP con recorte proporcional y el color de la entrega original. Mantener la referencia en créditos.",
+      "observation": "Torre de madera, escalera y monte en el registro geolocalizado de 2026.",
+      "treatment": "Gradación moderada del fotograma auténtico. Exportación de la fuente panorámica de 3840 × 2160 en WebP.",
       "width": 3840,
       "height": 2160,
-      "sha256": "cf6506da025dc2dada8ab749cf78c00454570ba47d105c2da610bd9ba69e1925"
+      "sha256": "e657e0e96916997fd67f38ac05e38ab5650dd966300bb4502c9e0dc49c1d3bbe"
     },
     "hero/salus.webp": {
       "decision": "editada",
@@ -1204,6 +1214,54 @@
       "height": 1024,
       "sha256": "d5d94204d23f67b7dce101280d487abdf79f87a792db1bc59396d68aa03399ee",
       "source": "Ilustración editorial original para los cuatro capítulos del paisaje."
+    },
+    "campaign/sierras-de-papel.webp": {
+      "decision": "conservada",
+      "observation": "Los cerros amplios y el sol dejan una zona clara de papel arriba y a la izquierda.",
+      "treatment": "Capas gráficas visibles y textura del CARTEL SALÓN productores GEOPARQUE MANANTIALES.psd. Composición y recorte horizontal, exportados en sRGB WebP.",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "6a8bee0b2061f119bd483bf731ef4f6d7086da95eb5bd7fc32b33db2ec1a69db"
+    },
+    "campaign/sierras-de-papel-vertical.webp": {
+      "decision": "conservada",
+      "observation": "Cerros bajos, venas de agua y sol amarillo bajo una superficie de papel clara.",
+      "treatment": "Capas de fondo y gráficos de PLACA 9_16 MANANTIALES GENÉRICA.psd. Exportación del lienzo vertical en sRGB WebP.",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "de919b6122cc4e6dc7c6ba7589c0c6ba02da7a8fbddf964972dd3a2c3a66b448"
+    },
+    "campaign/agua-de-papel.webp": {
+      "decision": "conservada",
+      "observation": "Curvas de agua y relieve bajo de la plantilla institucional, con el fondo de papel visible.",
+      "treatment": "Capas AGUAS, laderas seleccionadas y textura de PLANTILLA HORIZONTAL GEOPARQUE.psd. Exportación independiente de la composición de página.",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "cb152220a9b4191c504c694857052e44e7c5da7a7379e294c28eff0647e60dca"
+    },
+    "photo-credit/marmaraja-vasco.webp": {
+      "decision": "conservada",
+      "observation": "Toma identificada por el TIFF y la postal de la exposición. Conserva la definición y color de impresión de la referencia.",
+      "treatment": "Recorte proporcional de marmarajá cuadrado.tif, conversión sRGB y WebP. Referencia visible de la restauración.",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "4ecfa0b178973d261784b00c00a81ad03b53e0b827ed79ac8687997ee9568c2d"
+    },
+    "photo-credit/parque-de-minas-torre-vasco.webp": {
+      "decision": "conservada",
+      "observation": "Fotograma inicial del video institucional en el Parque de Minas, con la textura y el color de la fuente.",
+      "treatment": "Conversión del fotograma original a WebP de 1920 × 1080 para la página de créditos.",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "dfdf7f34ba550b244bf5f4722c828dcc4d765a431ca4a4b95aa0b1e0e34cda9b"
+    },
+    "photo-credit/aguas-blancas-contexto-2526.webp": {
+      "decision": "conservada",
+      "observation": "Referencia directa de la fotografía aportada. El encuadre de base muestra la roca y el agua.",
+      "treatment": "Recorte proporcional del HEIC en sRGB y WebP. La imagen de referencia conserva la luz y el color de partida.",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "383ee0fad1361873c887eb88de861b363bb8c6ede0ba543679a2b784cd7a3961"
     }
   }
 }

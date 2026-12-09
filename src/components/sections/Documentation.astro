@@ -1,4 +1,5 @@
 ---
+import PaperLandscape from '../brand/PaperLandscape.astro';
 import { environmentalSources } from '../../data/environment';
 const documents = [
   {
@@ -22,7 +23,12 @@ const documents = [
 ];
 ---
 
-<section class="section documentation" id="documentacion" aria-labelledby="documentation-title">
+<section
+  class="section documentation paper-panel"
+  id="documentacion"
+  aria-labelledby="documentation-title"
+>
+  <PaperLandscape variant="water" />
   <div class="section-inner">
     <div class="section-heading">
       <div>

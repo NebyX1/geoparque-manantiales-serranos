@@ -177,7 +177,6 @@ for (const filename of await fs.readdir(output).catch(() => [])) {
 }
 
 if (check) {
-  const mobile = heroCrop(heroDesktopProfile.width, heroDesktopProfile.height);
   const review = JSON.parse(await fs.readFile(reviewFile, 'utf8'));
   const reviewed = (item, sha256) =>
     item &&
@@ -209,6 +208,7 @@ if (check) {
     failures.push('El registro de revisión visual contiene fichas desactualizadas');
   }
   for (const [name, desktop] of Object.entries(heroFiles)) {
+    const mobile = heroCrop(heroDesktopProfile.width, heroDesktopProfile.height, name);
     const desktopFile = `hero/${desktop}.webp`;
     const mobileFile = `hero/mobile/${name}.webp`;
     const wide = `${imageDirectory}/${desktopFile}`;

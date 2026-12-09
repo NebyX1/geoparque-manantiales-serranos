@@ -650,5 +650,39 @@
     "bounds": [948, 197, 1062, 268],
     "modifiedPixels": 5663,
     "reviewedAt": "2026-11-14"
+  },
+  "marmaraja-vasco": {
+    "prompt": "Use case: precise-object-edit, conservative restoration of a documentary landscape photograph. Edit target: the supplied real photograph of Cerro Marmarajá (Cerro del Lagarto), Lavalleja, Uruguay. Deliver the same horizontal 16:9 photograph with a clean natural daylight color grade, gentle recovery of blocked shadows, and realistic local definition where the print scan looks soft. Correct only the cyan cast, crushed black vegetation, green-yellow excess and compression haze. Keep the original camera position and framing, every contour of the low long rocky ridgeline with its right-hand high point, the existing gullies and vertical strata in the precise positions shown, the sparse shrubs and trees, the grass field, the faint fence line, and the plain sky as in the reference. Preserve the original topography, scale, and lighting direction. Pale clear blue sky, neutral gray rock, naturally variable olive vegetation and straw grass. Improve only supported detail; avoid over-sharpness, HDR, painterly surfaces, new clouds, buildings, objects, animals, water, people or text. The result must be recognizable at overlay and be suitable for a documentary geosite page, not a new scene.",
+    "source": "src/assets/images/photo-credit/marmaraja-vasco.webp",
+    "sourceArchive": "MATERIAL EXPO SOSTENIBLE/CUADRADOS/marmarajá cuadrado.tif",
+    "mode": "builtin-imagegen",
+    "output": "src/assets/images/place-photo/catalog/marmaraja-vasco-restaurada.webp",
+    "status": "accepted",
+    "referenceSha256": "4ecfa0b178973d261784b00c00a81ad03b53e0b827ed79ac8687997ee9568c2d",
+    "review": "Control independiente de perfil, cumbre, vaguada, paredón, monte y perspectiva. La edición interpreta fracturas finas, vegetación y detalles del alambrado. El crédito y la referencia identifican ese límite."
+  },
+  "villa-serrana-2026-color": {
+    "prompt": "Conservative photographic retouch for the Villa Serrana geosite cover, Lavalleja, Uruguay. Use the supplied EXiSTING genuine clear aerial photograph by Marcelo Campi as the edit target and pixel-faithful reference. This is a camera RAW-development-style pass on the SAME photo, not a reconstruction. Keep the horizontal 16:9 camera framing, every house and roof in its exact place (especially the timber-and-white houses and red roof near lower right), every bend of the foreground road, every rocky outcrop, the horizon, the exact shape of the reservoir, forest canopy, shadows, cloud cover and small archival smoke plume. Keep the warm afternoon direction and the real fine irregular foliage and building texture. Locally open the darkest woodland tones a little and neutralize the slight cyan and yellow casts, with balanced natural greens and clean warm highlights. Retain the crisp geometry and texture of the true high-resolution photograph. Use very gentle photographic local contrast only. No invented or rebuilt pixels, no oversmoothing or CGI vegetation, no new buildings, roads, lamps, sky, framing, crops, or HDR look. A sharp, exceptionally natural editorial photograph, largest faithful horizontal 16:9 output available, no text or new watermark.",
+    "source": "src/assets/images/photo-credit/villa-serrana-campi.webp",
+    "mode": "builtin-imagegen",
+    "status": "rejected",
+    "review": "La propuesta de 1672 × 941 suavizó copas y alteró detalles del camino, los techos y la orilla. Sirvió como referencia de contraste, apertura de sombras y equilibrio de color. Se aplicó una gradación moderada al original de 2560 × 1438, con la estructura fotográfica intacta.",
+    "publication": "src/assets/images/place-photo/published/gms-54.webp"
+  },
+  "parque-minas-2026-color": {
+    "prompt": "Apply a conservative photographic color and tonal adjustment to this exact documentary video still of the wood viewing tower and native woodland in Parque de Minas, Lavalleja, Uruguay. Horizontal 16:9. Lift slightly shadowed dark wood and trees, balance the cool cast on the sunlit timber, restore natural greens without extra saturation and preserve the clean daylight sky. Preserve the full exact photograph, framing and camera angle and all actual content: every slat, railing, support beam, stair and roof shingle, visitors exactly as they are, the background valley, leaf texture, path, fence and cloud edges. High definition and clean photographic fine detail from the supplied frame. No reconstruction, invented branches, extra architecture, people changes, fog, graphic treatment or text. Preserve shadow direction and the geometry of the actual place. The intended output is a restrained photographic grade at the largest faithful 16:9 resolution.",
+    "source": "src/assets/images/photo-credit/parque-de-minas-torre-vasco.webp",
+    "mode": "builtin-imagegen",
+    "status": "rejected",
+    "review": "La propuesta de 1672 × 941 reinterpretó piezas de la escalera y detalles del follaje. Se tomaron sus ajustes de luz y color como guía para una gradación moderada del fotograma original de 3840 × 2160.",
+    "publication": "src/assets/images/hero/parque-cover.webp"
+  },
+  "aguas-contexto-2526": {
+    "prompt": "Conservative color and light edit of this exact real landscape photo, for a UNESCO geopark site. Edit target is the supplied horizontal 16:9 crop from the user's own vertical photo. Keep the full exact framing and make a crisp natural documentary photograph for final 1920×1080 WebP delivery. Lift the dark grey rock shadows only enough to reveal existing texture, protect the yellow flowers and natural rusty orange mineral lines in the tall slab at right, and balance the existing blue water without oversaturating it. Preserve the exact rock outlines, fractures and colors, existing bushes, shoreline, reflected light and original ripples. Keep every visible feature in its existing position. Preserve the real proportions and the amount of water. Do not invent rock details or any extra terrain, no new plants, sky, people, structures, clouds, or added effects. No outpainting. Authentic photographic look and fine detail, no HDR or extra sharpening halos.",
+    "source": "src/assets/images/photo-credit/aguas-blancas-contexto-2526.webp",
+    "mode": "builtin-imagegen",
+    "status": "rejected",
+    "review": "ImageGen propuso un ajuste de luz y color. Su salida de 1672 × 941 reinterpretó detalles finos de roca, vegetación y agua. El encuadre nativo de 3024 × 1701 permitió aplicar una gradación moderada a la foto y exportarla en 1920 × 1080 con la estructura del lugar intacta.",
+    "publication": "src/assets/images/place-photo/catalog/aguas-blancas-contexto-2526.webp"
   }
 }

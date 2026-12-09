@@ -2,6 +2,7 @@
 import Photo from '../brand/Photo.astro';
 import { photoForAsset } from '../../data/place-photos';
 import { storyPhotoSizes } from '../../lib/image-sizing';
+import { detailPhotoPosition } from '../../lib/images';
 import { photoProfiles } from '../../lib/photo-profiles.mjs';
 const photoSizes = storyPhotoSizes(photoProfiles.editorial);
 const arequita = photoForAsset('arequita')!;
@@ -263,6 +264,7 @@ const aguas = photoForAsset('aguas')!;
                   profile="editorial"
                   loading="lazy"
                   sizes={photoSizes}
+                  style={`object-position: ${detailPhotoPosition('parque-story') ?? 'center'}`}
                 />
               </a>
             </div>

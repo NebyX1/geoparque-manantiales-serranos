@@ -11,7 +11,7 @@ for (const [key, source] of Object.entries(heroFiles)) {
   const original = path.join(directory, `${source}.webp`);
   const target = path.join(directory, 'mobile', `${key}.webp`);
   const metadata = await sharp(original).metadata();
-  const crop = heroCrop(metadata.width, metadata.height);
+  const crop = heroCrop(metadata.width, metadata.height, key);
   const buffer = await sharp(original).extract(crop).webp({ lossless: true }).toBuffer();
   const originalPixels = await sharp(original).extract(crop).raw().toBuffer();
   const croppedPixels = await sharp(buffer).raw().toBuffer();

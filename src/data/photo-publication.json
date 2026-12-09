@@ -28,11 +28,11 @@
     "sha256": "27346cc31a52b4bf42d3fe1f7c0e438b4388b4ccb96ab7f038d26298db37cf03"
   },
   "gms-08": {
-    "source": "src/assets/images/place-photo/catalog/gms-08.webp",
-    "sourceWidth": 3840,
-    "sourceHeight": 2160,
-    "fingerprint": "1e891b70d11cecd7e7b4a93eef41ce655dfb699d9da6bb1a980783e1db2dcc2a",
-    "sha256": "92e784f2f22a3832635d4433b8aa3843a03c90759c6f521d7d02b168b5a11481"
+    "source": "src/assets/images/place-photo/catalog/marmaraja-vasco-restaurada.webp",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "fingerprint": "aaa8952b5a07d936e3dde81acce6fea4d41112d3d9a625084e9c55be4a28c87b",
+    "sha256": "e5fc13e4c861851f50623817278be238863a8cb57e1d64a544a37769d34f2ea7"
   },
   "gms-09": {
     "source": "src/assets/images/place-photo/catalog/gms-09.webp",
@@ -49,11 +49,11 @@
     "sha256": "2f161a8e8d198f9a409815ab3be0ec19b055d354121c7b8094bf7e1f2e686078"
   },
   "gms-11": {
-    "source": "src/assets/images/place-photo/catalog/gms-11.webp",
-    "sourceWidth": 4320,
-    "sourceHeight": 3240,
-    "fingerprint": "5d8798cd15cf081610a22888c6d245592ba5e0d350cdd78f6aed0a1c0b53f76c",
-    "sha256": "15ae599d8710c3513d2f6180056582be1ff65466cc6ec881c11f2a5d44a1ee4f"
+    "source": "src/assets/images/place-photo/catalog/ventorrillo-vasco.webp",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "fingerprint": "a2fd5fb62f82fa20c01561a8835222b1f629b627fc7d7467d821d0503c4fa7a4",
+    "sha256": "2596a981583be8aecba92dd168445bfc3cb8cb2a1645a69387ecc913ce29eb2d"
   },
   "gms-12": {
     "source": "src/assets/images/place-photo/catalog/gms-12.webp",
@@ -70,11 +70,11 @@
     "sha256": "d5be4b7e55d81d2afe6167a5ea8b9401a93388ffdd3d7b20dde6d695f7d8e7c5"
   },
   "gms-14": {
-    "source": "src/assets/images/place-photo/catalog/gms-14.webp",
-    "sourceWidth": 3024,
-    "sourceHeight": 2201,
-    "fingerprint": "a4dce644a1f7cbe09bcd35c116311e6dcb37b2b4136c9dc165d344967ae1d98e",
-    "sha256": "ae49f57ef568242cfa11ad22c07cbbf0d81707fb9c27c0e83b9c2ed9c750ac2e"
+    "source": "src/assets/images/place-photo/catalog/penitente-vasco.webp",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "fingerprint": "b5dc3eb3f00030e1434a267e3df26605e25867ba938379e8557025b420555c9c",
+    "sha256": "0f4e996eb1564333a17d5f647b83a0bac65c31d3b64b020b6ad8cba2549b7ab7"
   },
   "gms-15": {
     "source": "src/assets/images/place-photo/catalog/gms-15.webp",
@@ -252,11 +252,11 @@
     "sha256": "c45030ffabb91a6b8ef230052a6701eaa9e6b907213bfd09c23a2e0633923838"
   },
   "gms-46": {
-    "source": "src/assets/images/place-photo/catalog/gms-46.webp",
-    "sourceWidth": 2200,
-    "sourceHeight": 1291,
-    "fingerprint": "54bb8824673e60888105651500b4008619f934942ad7917a17d16105fa8ffafc",
-    "sha256": "51743aa8bc3de4e1ba625a73ed12bc205efe43327bbfdf614bbc1b98a9280f45"
+    "source": "src/assets/images/place-photo/catalog/artigas-vasco.webp",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "fingerprint": "8a06659c5eb8ed40056b1ce77ceb2bf28e5d0c0500513dff063c542e3e9ebc9f",
+    "sha256": "a0e32733addd58bf1bf657e014b2ddc2269ee2427027f6835f104563417d62ca"
   },
   "gms-47": {
     "source": "src/assets/images/place-photo/catalog/gms-47.webp",
@@ -273,11 +273,11 @@
     "sha256": "c36d29fa3764e8aef512c74ce0a13e06c25a710ee84ca4923ae3f0385e51e928"
   },
   "gms-51-restored": {
-    "source": "src/assets/images/place-photo/catalog/gms-51-restored.webp",
-    "sourceWidth": 1448,
-    "sourceHeight": 1086,
-    "fingerprint": "07e03c450836cd029ac4b7f7e70a3ef31d21e6f91fd4a3cc4c3f990106915503",
-    "sha256": "cfa42b93fca7f73005811359744dc87bb688571b9d35f4f761f3d17eb86355cb"
+    "source": "src/assets/images/place-photo/catalog/monte-ombues-vasco.webp",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "fingerprint": "7b910bf703210f04783f3ec39b52193a19fc4236823e294807f0834aad2c493c",
+    "sha256": "80d132dc6fac342289bc9cc655d2eec3b811ddac84fa0e84c52a32ae8d444fb8"
   },
   "gms-53": {
     "source": "src/assets/images/place-photo/catalog/gms-53.webp",
@@ -287,11 +287,11 @@
     "sha256": "ea17ec089c65c82b8b760af9e973db07a107fa818cfae55584a49c1c6fb6bb83"
   },
   "gms-54": {
-    "source": "src/assets/images/place-photo/catalog/gms-54.webp",
-    "sourceWidth": 1672,
-    "sourceHeight": 941,
-    "fingerprint": "b766f1573ee169f13ca1fb163e04d1e51b5be42f379394e0d1f8df4c017a89a6",
-    "sha256": "b76a7d2af2fc0fee5c7f33dc727a3d50487f72db962d493b44970caa670b5e5e"
+    "source": "src/assets/images/photo-credit/villa-serrana-campi.webp",
+    "sourceWidth": 2560,
+    "sourceHeight": 1438,
+    "fingerprint": "89e8c19134af75a3b1839a0e9453d64c6e9e1933ef16d92151e456a9fa4806e1",
+    "sha256": "358b78cbd0c2f6923500ee8d18b45dbbbc2d7caca2caecc30fca9c49d28d652d"
   },
   "gms-57": {
     "source": "src/assets/images/place-photo/catalog/gms-57.webp",
@@ -301,18 +301,18 @@
     "sha256": "84dc3278b81efbf0e2aead74a124f735fceb83190e4cc0a97ef968ab070972ba"
   },
   "aguas": {
-    "source": "src/assets/images/hero/aguas-cover.webp",
-    "sourceWidth": 3840,
-    "sourceHeight": 2160,
-    "fingerprint": "038f8a2c6c4da39148cdefd69ea9b602694c649ea35cbfa99a7b1b18e3ac5503",
-    "sha256": "bbba940742796049423eb9de6346ed893428f0b0265a9007d31e15937ebf2b79"
+    "source": "src/assets/images/place-photo/catalog/embalse-aguas-blancas-vasco.webp",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "fingerprint": "0f1d2623fc3c909e4251566275c2d927abeb357b09ac0b022cba955eee5464bc",
+    "sha256": "03f77d73c285b28960238a6d13d32dc90e73134329cc088c240dcea3bcb0f4cc"
   },
   "parque-story": {
-    "source": "src/assets/images/geological-story/parque-de-minas.webp",
-    "sourceWidth": 1459,
-    "sourceHeight": 1078,
-    "fingerprint": "0d04141dfbdcc81e367829d81bf77c5db5e84e4c2e1d9d6331533615840eca79",
-    "sha256": "5c4df8d06b5fa532ecb25559a1ce3690ae6f09095b432d3d17ec128c4c6f5f30"
+    "source": "src/assets/images/place-photo/catalog/parque-de-minas-monte-vasco.webp",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "fingerprint": "1d0f01e503de800e7aa357f23955e2ffb9f84bdb889c65ad957d4869421cd726",
+    "sha256": "42a9dcae2585e87e437a8eb6fe50d9f5a99b80f5c1eb254f2bef62a2228c4b24"
   },
   "gms-05-portada": {
     "source": "src/assets/images/place-photo/catalog/covers/gms-05-portada.webp",
@@ -336,18 +336,18 @@
     "sha256": "78daf9c9e28c7fe75e32febf3cac019e5299138d9a6db617e5de9c2f5aecf79f"
   },
   "gms-52-portada": {
-    "source": "src/assets/images/environment/laguna-cuervos.webp",
-    "sourceWidth": 1672,
-    "sourceHeight": 941,
-    "fingerprint": "37500489126fcbf2e66f7efbe91104fed48e657652ce0b1fae76c49830eb3341",
-    "sha256": "81c213f42886f152c631163758167af171d0be90fac04f6aeb60491cc15063f9"
+    "source": "src/assets/images/place-photo/catalog/laguna-cuervos-vasco.webp",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "fingerprint": "e91a894c69d89eb100a7614098f50975228902f37815706bfc985de0aa4ca7e2",
+    "sha256": "ebf8cba85e5704552ebe14a0b85742d038e2d2432822947707dfdd71f8bee59d"
   },
   "gms-01-portada": {
-    "source": "src/assets/images/hero/arequita-cover.webp",
-    "sourceWidth": 3840,
-    "sourceHeight": 2160,
-    "fingerprint": "db29797ede0ed008f1b7ebc1e53ed1bee4b9c1edf6f859291364b80e5e656509",
-    "sha256": "27a7aca4e815e9713764bfe5f52c91d89af390e73a4708f9ef32fe6d7168b6f1"
+    "source": "src/assets/images/place-photo/catalog/arequita-vasco.webp",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "fingerprint": "96a698bb025456f4f02130d5dc3c729e78918bd38d6027c563dab50e3c5d246e",
+    "sha256": "49e8690294c8bbdb80b7559ae6f40a2991b11959b2b4a53f38b003776952ed7b"
   },
   "arequita-ribera": {
     "source": "src/assets/images/gallery/arequita-ribera.webp",
@@ -402,8 +402,8 @@
     "source": "src/assets/images/hero/parque-cover.webp",
     "sourceWidth": 3840,
     "sourceHeight": 2160,
-    "fingerprint": "e52b41228e869ac5c6614bfcf1d44de55580ddb404946818a6839bfdc699f8cf",
-    "sha256": "c7d6b04a918890d8052ce0900b8dff8964818a4918236d0272891ca9d4990b38"
+    "fingerprint": "5141a9829035716dabbad579c2064cd408a5842e7aef0ca74c25acdb6159bde1",
+    "sha256": "1eb03d2e449014334381fdb361a26d5fa0561f66d44f562b8182f99a819bec35"
   },
   "gms-04-portada": {
     "source": "src/assets/images/place-photo/catalog/covers/gms-04-portada.webp",
@@ -460,5 +460,12 @@
     "sourceHeight": 900,
     "fingerprint": "0da007adf351a6ade174c9354fe9f529c425d2e35545aa2d390a8133d78f3c65",
     "sha256": "6e5419f1b14c0fdaaed95bf2e01636daa0dfe5ce196dfc44554749e8f7bb21b6"
+  },
+  "aguas-contexto-2526": {
+    "source": "src/assets/images/place-photo/catalog/aguas-blancas-contexto-2526.webp",
+    "sourceWidth": 1920,
+    "sourceHeight": 1080,
+    "fingerprint": "17ecf4350f7d6ef42272be960907d77f9c7000110a0db3740a0a549559cbc9c9",
+    "sha256": "ff560ee031e9171d52d9d56a4b8b41469d94f6d0e3b92f71c78fd2b52a2d4bb3"
   }
 }

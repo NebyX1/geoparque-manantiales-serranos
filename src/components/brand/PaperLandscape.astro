@@ -1,0 +1,40 @@
+---
+import { getImage, Image } from 'astro:assets';
+import hills from '../../assets/images/campaign/sierras-de-papel.webp';
+import hillsVertical from '../../assets/images/campaign/sierras-de-papel-vertical.webp';
+import water from '../../assets/images/campaign/agua-de-papel.webp';
+
+interface Props {
+  variant: 'hills' | 'water';
+  loading?: 'eager' | 'lazy';
+}
+
+const { variant, loading = 'lazy' } = Astro.props;
+const landscape = variant === 'hills' ? hills : water;
+const portraitWidths = [540, 1080];
+const portrait =
+  variant === 'hills'
+    ? await Promise.all(
+        portraitWidths.map(async (width) => {
+          const image = await getImage({ src: hillsVertical, width, format: 'webp', quality: 90 });
+          return `${image.src} ${width}w`;
+        }),
+      )
+    : [];
+---
+
+<picture class="paper-landscape" aria-hidden="true">
+  {portrait.length > 0 && (
+    <source media="(max-width: 620px)" sizes="100vw" srcset={portrait.join(', ')} />
+  )}
+  <Image
+    src={landscape}
+    widths={[480, 960, 1440, 1920]}
+    sizes="100vw"
+    format="webp"
+    quality={90}
+    alt=""
+    loading={loading}
+    decoding="async"
+  />
+</picture>

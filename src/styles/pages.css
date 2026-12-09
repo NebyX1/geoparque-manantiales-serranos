@@ -29,6 +29,16 @@
   font-size: 1.125rem;
   line-height: 1.8;
 }
+.detail-context-photo {
+  margin: 1.5rem 0 2rem;
+}
+.detail-context-photo .reading-image {
+  margin-block-end: 0.5rem;
+}
+.detail-context-photo figcaption {
+  font-size: var(--type-small);
+  color: var(--muted);
+}
 .story-page .reading-image {
   max-width: 1280px;
   margin-inline: auto;

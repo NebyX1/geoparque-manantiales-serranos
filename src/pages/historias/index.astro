@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Photo from '../../components/brand/Photo.astro';
+import PaperLandscape from '../../components/brand/PaperLandscape.astro';
 import { articles } from '../../data/stories';
 const stories = Object.entries(articles);
 ---
@@ -10,12 +11,15 @@ const stories = Object.entries(articles);
   description="Comprendé la geología, las cuencas, la biodiversidad y las comunidades del Geoparque con lecturas y propuestas de aprendizaje ambiental."
 >
   <section class="editorial-page">
-    <p class="eyebrow">Ambiente, patrimonio y aprendizaje</p>
-    <h1>Comprender para conservar.</h1>
-    <p class="lead">
-      Ocho lecturas para relacionar rocas, agua, seres vivos y comunidades. Cada tema propone
-      preguntas y formas de aprender desde el aula o en una actividad coordinada en el territorio.
-    </p>
+    <header class="story-index-heading paper-panel">
+      <PaperLandscape variant="hills" loading="eager" />
+      <p class="eyebrow">Ambiente, patrimonio y aprendizaje</p>
+      <h1>Comprender para conservar.</h1>
+      <p class="lead">
+        Ocho lecturas para relacionar rocas, agua, seres vivos y comunidades. Cada tema propone
+        preguntas y formas de aprender desde el aula o en una actividad coordinada en el territorio.
+      </p>
+    </header>
     <div class="stories-grid">
       {stories.map(([slug, story]) => (
         <article class="story-card reveal">
