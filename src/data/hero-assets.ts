@@ -1,23 +1,16 @@
 import type { ImageMetadata } from 'astro';
-import arequitaCover from '../assets/images/hero/arequita-cover.webp';
-import aguasCover from '../assets/images/hero/aguas-cover.webp';
-import parqueCover from '../assets/images/hero/parque-cover.webp';
-import salusCover from '../assets/images/hero/salus.webp';
-import arequita from '../assets/images/hero/mobile/arequita-rio.webp';
-import aguas from '../assets/images/hero/mobile/aguas.webp';
-import salus from '../assets/images/hero/mobile/salus.webp';
-import parque from '../assets/images/hero/mobile/parque.webp';
+import { heroFiles } from '../lib/hero-crop.mjs';
 
-export const mobileHeroAssets = {
-  'arequita-rio': arequita,
-  aguas,
-  salus,
-  parque,
-};
-export type HeroAssetKey = keyof typeof mobileHeroAssets;
-export const heroCoverAssets: Record<HeroAssetKey, ImageMetadata> = {
-  'arequita-rio': arequitaCover,
-  aguas: aguasCover,
-  salus: salusCover,
-  parque: parqueCover,
-};
+const files = import.meta.glob<ImageMetadata>('../assets/images/hero/{*,mobile/*}.webp', {
+  eager: true,
+  import: 'default',
+});
+
+export type HeroAssetKey = keyof typeof heroFiles;
+
+export function heroAssets(key: HeroAssetKey) {
+  const desktop = files[`../assets/images/hero/${heroFiles[key]}.webp`];
+  const mobile = files[`../assets/images/hero/mobile/${key}.webp`];
+  if (!desktop || !mobile) throw new Error(`Faltan variantes del carrusel para ${key}`);
+  return { desktop, mobile };
+}

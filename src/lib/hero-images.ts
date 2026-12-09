@@ -1,6 +1,6 @@
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { heroCoverAssets, mobileHeroAssets, type HeroAssetKey } from '../data/hero-assets';
+import { heroAssets, type HeroAssetKey } from '../data/hero-assets';
 import { heroSizes, responsiveWidths } from './image-sizing';
 
 async function source(asset: ImageMetadata) {
@@ -20,8 +20,7 @@ async function source(asset: ImageMetadata) {
 }
 
 export async function heroImages(key: HeroAssetKey) {
-  const desktop = heroCoverAssets[key];
-  const mobile = mobileHeroAssets[key];
+  const { desktop, mobile } = heroAssets(key);
   const [desktopSrcset, mobileSrcset] = await Promise.all([source(desktop), source(mobile)]);
   return {
     desktopAsset: desktop,

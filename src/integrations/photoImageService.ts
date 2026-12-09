@@ -1,9 +1,24 @@
+import { statSync } from 'node:fs';
 import sharp from 'sharp';
 import sharpService from 'astro/assets/services/sharp';
 
-// The default service handles all images except the catalog crops with a chosen focal point.
 const photoService: typeof sharpService = {
   ...sharpService,
+  async getURL(options, config, logger) {
+    const url = await sharpService.getURL(options, config, logger);
+    if (!import.meta.env.DEV || typeof options.src === 'string') return url;
+
+    const vitePrefix = '/@fs/';
+    if (!options.src.src.startsWith(vitePrefix)) return url;
+
+    // Astro caches dev transforms for a year, even when the file at a Vite URL changes.
+    const offset = process.platform === 'win32' ? vitePrefix.length : vitePrefix.length - 1;
+    const file = options.src.src.slice(offset).split('?', 1)[0]!;
+    const source = statSync(file, { bigint: true, throwIfNoEntry: false });
+    return source
+      ? `${url}&rev=${source.mtimeNs.toString(36)}-${source.ctimeNs.toString(36)}`
+      : url;
+  },
   async transform(input, options, config, logger) {
     const prefix = 'focus-x:';
     if (!options.position?.startsWith(prefix)) {
