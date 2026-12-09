@@ -5,7 +5,7 @@ export interface SerranaSource {
 
 /** Reference register for Serrana's curated knowledge, independent of chat traffic. */
 export const serranaSources = {
-  portal: { title: 'Geoparque Manantiales Serranos · portal educativo', url: '/inicio/' },
+  portal: { title: 'Geoparque Manantiales Serranos · portal educativo', url: '/' },
   atlas: { title: 'Atlas del Geoparque Manantiales Serranos', url: '/explorar/' },
   experience: { title: 'Recorrido inmersivo del Geoparque', url: '/experiencia/' },
   presentation: {

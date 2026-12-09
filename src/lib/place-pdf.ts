@@ -134,7 +134,7 @@ export async function placePdf(place: GeoparkPlace) {
   const links = [
     place.channel && { label: `Contacto · ${place.channel.label}`, url: place.channel.url },
     { label: 'Ficha en línea', url: absoluteUrl(`/lugares/${place.slug}/`) },
-    { label: 'Documentos fuente', url: absoluteUrl('/inicio/#documentacion') },
+    { label: 'Documentos fuente', url: absoluteUrl('/#documentacion') },
   ];
   for (const { label, url } of links.filter((entry) => entry !== undefined)) {
     linksX += link(label, url, linksX, linksTop) + 24;

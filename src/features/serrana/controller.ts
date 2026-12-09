@@ -16,6 +16,7 @@ interface PageContext {
   ) => void;
   raf: (callback: FrameRequestCallback) => number;
   cleanups: (() => void)[];
+  focusTrigger: (trigger?: HTMLElement) => void;
 }
 
 const connectionError = 'Serrana no pudo conectarse. Volvé a enviar tu pregunta en unos instantes.';
@@ -338,7 +339,7 @@ export function initSerrana(c: PageContext) {
     active?.abort();
     avatar.close();
     document.dispatchEvent(new CustomEvent('serrana:visibility', { detail: false }));
-    if (opener?.isConnected && !disposed) opener.focus({ preventScroll: true });
+    if (!disposed) c.focusTrigger(opener);
   });
   c.listen(find('close'), 'click', () => dialog.close());
   c.listen(find('clear-context'), 'click', () => {

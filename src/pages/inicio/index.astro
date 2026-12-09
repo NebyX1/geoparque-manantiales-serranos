@@ -1,38 +1,24 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Hero from '../../components/sections/Hero.astro';
-import TrustStrip from '../../components/sections/TrustStrip.astro';
-import Introduction from '../../components/sections/Introduction.astro';
-import GeologicalIntroduction from '../../components/sections/GeologicalIntroduction.astro';
-import GeologicalStory from '../../components/sections/GeologicalStory.astro';
-import Atlas from '../../components/sections/Atlas.astro';
-import TerritoryMap from '../../components/sections/TerritoryMap.astro';
-import Nature from '../../components/sections/Nature.astro';
-import Culture from '../../components/sections/Culture.astro';
-import Circuits from '../../components/sections/Circuits.astro';
-import Planner from '../../components/sections/Planner.astro';
-import Education from '../../components/sections/Education.astro';
-import Gallery from '../../components/sections/Gallery.astro';
-import Visit from '../../components/sections/Visit.astro';
-import Environment from '../../components/sections/Environment.astro';
-import Documentation from '../../components/sections/Documentation.astro';
+import { absoluteUrl } from '../../lib/urls';
 ---
 
-<BaseLayout>
-  <Hero />
-  <TrustStrip />
-  <Introduction />
-  <Environment />
-  <Education />
-  <GeologicalIntroduction />
-  <GeologicalStory />
-  <Nature />
-  <Culture />
-  <Atlas />
-  <TerritoryMap />
-  <Circuits />
-  <Planner />
-  <Gallery />
-  <Visit />
-  <Documentation />
-</BaseLayout>
+<!doctype html>
+<html lang="es-UY">
+  <head>
+    <meta charset="utf-8" />
+    <title>Inicio · Manantiales Serranos</title>
+    <link rel="canonical" href={absoluteUrl('/')} />
+    <meta name="robots" content="noindex,follow" />
+    <script is:inline>
+      window.location.replace('/' + window.location.search + window.location.hash);
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0;url=/" />
+    </noscript>
+  </head>
+  <body>
+    <main>
+      <a href="/">Ir al inicio del Geoparque</a>
+    </main>
+  </body>
+</html>

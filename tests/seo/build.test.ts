@@ -11,9 +11,8 @@ const generated = (path: string) => join(dist, path);
 const read = (path: string) => readFileSync(generated(path), 'utf8');
 describe('build estático y SEO', () => {
   it('publica home, 61 fichas completas y ocho historias como HTML', () => {
-    expect(read('inicio/index.html')).toContain('LA TIERRA');
+    expect(read('index.html')).toContain('id="hero-title"');
     expect(read('experiencia/index.html')).not.toContain('astro-view-transitions-enabled');
-    expect(read('index.html')).toContain('href="/inicio/"');
     expect(read('index.html')).toContain('href="/experiencia/"');
     expect(existsSync(generated('experiencia/index.html'))).toBe(true);
     for (const place of places) {
@@ -41,7 +40,6 @@ describe('build estático y SEO', () => {
     const titles = new Set<string>();
     for (const route of [
       '',
-      'inicio/',
       'experiencia/',
       'explorar/',
       'lugares/',
@@ -70,6 +68,10 @@ describe('build estático y SEO', () => {
       );
       if (production) expect(canonical).not.toMatch(/localhost|example\.|127\.0\.0\.1/);
     }
+    const homeCanonical = read('index.html').match(/rel="canonical" href="([^"]+)"/)?.[1];
+    const legacy = read('inicio/index.html');
+    expect(legacy).toContain(`rel="canonical" href="${homeCanonical}"`);
+    expect(legacy).toContain('content="noindex,follow"');
   });
   it('publica robots, sitemaps, llms, Markdown y health sin documentos internos', () => {
     for (const path of [
@@ -85,7 +87,7 @@ describe('build estático y SEO', () => {
     expect(read('health').trim()).toBe('ok');
     for (const place of places) expect(read('sitemap-0.xml')).toContain(`/lugares/${place.slug}/`);
     expect(read('sitemap-0.xml')).not.toContain('/404/');
-    expect(read('sitemap-0.xml')).toContain('/inicio/');
+    expect(read('sitemap-0.xml')).not.toContain('/inicio/');
     expect(read('sitemap-0.xml')).toContain('/experiencia/');
     expect(read('robots.txt')).toContain(
       process.env.SITE_INDEXABLE === 'true' ? 'Allow: /' : 'Disallow: /',
@@ -165,7 +167,7 @@ describe('build estático y SEO', () => {
         validateSet(srcset!, name!, file);
       }
     }
-    const data = read('inicio/index.html').match(/<script id="page-data"[^>]*>(.*?)<\/script>/s);
+    const data = read('index.html').match(/<script id="page-data"[^>]*>(.*?)<\/script>/s);
     const dynamic = JSON.parse(data![1]!).photoVariants as Record<
       string,
       Record<string, [src: string, srcset: string]>

@@ -1,6 +1,7 @@
 export function initActions(c) {
   const menu = c.$('#mobile-menu');
   const menuToggle = c.$('#mobile-toggle');
+  const menuOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
   c.listen(document, 'click', (event) => {
     const trigger = event.target instanceof Element ? event.target.closest('button,a') : null;
     if (!trigger) return;
@@ -90,7 +91,7 @@ export function initActions(c) {
     }
     if (trigger.tagName === 'A' && trigger.getAttribute('href')?.startsWith('#')) {
       const href = trigger.getAttribute('href');
-      if (!c.$('#mobile-menu').hidden) toggleMenu(false);
+      if (menuOpen()) toggleMenu(false);
       if (href === location.hash) {
         event.preventDefault();
         c.handleHash();
@@ -125,54 +126,61 @@ export function initActions(c) {
     true,
   );
   c.listen(document, 'keydown', (event) => {
+    if (document.querySelector('dialog[open]')) return;
     if (
       event.key === '/' &&
       (event.ctrlKey || event.metaKey) &&
       !event.altKey &&
       !event.repeat &&
-      !document.querySelector('dialog[open]') &&
-      c.$('#mobile-menu').hidden
+      !menuOpen()
     ) {
       event.preventDefault();
       c.lastTrigger = c.$('[data-action="search"]');
       c.renderSearch();
       c.openDialog('search-dialog', '#global-search');
     }
-    if (event.key === 'Escape' && !c.$('#mobile-menu').hidden) {
+    if (!menuOpen()) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
       toggleMenu(false);
-      c.$('#mobile-toggle').focus();
+      menuToggle.focus({ preventScroll: true });
     }
-    if (event.key === 'Tab' && !c.$('#mobile-menu').hidden) {
-      const nodes = [c.$('#mobile-toggle'), ...c.$$('#mobile-menu a')];
-      const first = nodes[0],
-        last = nodes[nodes.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+    if (event.key === 'Tab') {
+      const last = c.$$('a[href]', menu).at(-1);
+      if (event.shiftKey && document.activeElement === menuToggle) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
         event.preventDefault();
-        first.focus();
+        menuToggle.focus();
       }
     }
   });
   function toggleMenu(open) {
-    menu.hidden = !open;
     document.querySelector('main').inert = open;
     document.querySelector('footer').inert = open;
     c.$('.skip').inert = open;
     c.$('.site-header .brand').inert = open;
-    for (const control of c.$$('.header-actions > button:not(#mobile-toggle)'))
-      control.inert = open;
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     menuToggle.innerHTML = c.icon(open ? 'close' : 'menu');
     c.syncScrollLock();
-    if (open) c.$('#mobile-menu a').focus();
+    if (open) {
+      menu.scrollTop = 0;
+      c.$('button:not([hidden])', menu)?.focus({ preventScroll: true });
+    }
   }
   c.listen(menu, 'click', (event) => {
-    if (event.target.closest('a')) toggleMenu(false);
+    if (menuOpen() && event.target instanceof Element && event.target.closest('a'))
+      toggleMenu(false);
   });
-  c.listen(menuToggle, 'click', () => toggleMenu(menu.hidden));
+  c.listen(menuToggle, 'click', () => toggleMenu(!menuOpen()));
+  c.cleanups.push(() => {
+    if (menuOpen()) toggleMenu(false);
+  });
 
-  Object.defineProperties(c, { toggleMenu: { configurable: true, get: () => toggleMenu } });
+  Object.defineProperties(c, {
+    menuOpen: { configurable: true, get: menuOpen },
+    toggleMenu: { configurable: true, get: () => toggleMenu },
+  });
 }

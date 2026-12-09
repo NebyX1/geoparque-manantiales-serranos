@@ -24,7 +24,7 @@ const { story, slug } = Astro.props;
   description={story.lead}
   structuredData={[
     breadcrumbs([
-      { name: 'Inicio', path: '/inicio/' },
+      { name: 'Inicio', path: '/' },
       { name: 'Lecturas ambientales', path: '/historias/' },
       { name: story.title, path: `/historias/${slug}/` },
     ]),
@@ -43,7 +43,7 @@ const { story, slug } = Astro.props;
 >
   <article class="editorial-page story-page">
     <nav class="breadcrumbs" aria-label="Ubicación">
-      <a href="/inicio/">Inicio</a> / <a href="/historias/">Lecturas ambientales</a>
+      <a href="/">Inicio</a> / <a href="/historias/">Lecturas ambientales</a>
     </nav>
     <p class="eyebrow">{story.eyebrow}</p>
     <h1>{story.title}</h1>
@@ -67,7 +67,7 @@ const { story, slug } = Astro.props;
       ))}
       <nav class="related-items" aria-label="Continuar aprendiendo">
         <a href="/historias/">Más lecturas ambientales ↗</a>
-        <a href="/inicio/#documentacion">Materiales de referencia ↗</a>
+        <a href="/#documentacion">Materiales de referencia ↗</a>
         <a href="/circuitos/">Itinerarios de aprendizaje ↗</a>
       </nav>
     </div>

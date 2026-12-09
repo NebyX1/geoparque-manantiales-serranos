@@ -41,7 +41,7 @@ test('las tarjetas ambientales usan fotos horizontales y el carrusel conserva su
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/inicio/');
+  await page.goto('/');
   const water = page.locator('#eje-agua .knowledge-image img');
   await expect(water).toHaveAttribute('data-photo-key', photoForAsset('rio')!.key);
   await expectImageProfile(water, 'editorial');
@@ -142,7 +142,7 @@ test('las secciones, tarjetas y galerías sirven suficientes píxeles en pantall
     }
     try {
       for (const route of [
-        '/inicio/',
+        '/',
         '/explorar/',
         '/historias/',
         '/historias/educacion/',
@@ -153,7 +153,7 @@ test('las secciones, tarjetas y galerías sirven suficientes píxeles en pantall
         await page.goto(route);
         await assertPixels();
       }
-      await page.goto('/inicio/');
+      await page.goto('/');
       await page.locator('[data-gallery="0"]').click();
       const lightboxImage = page.locator('#lightbox-image');
       for (let index = 0; index < 12; index++) {
@@ -167,7 +167,7 @@ test('las secciones, tarjetas y galerías sirven suficientes píxeles en pantall
   }
 });
 
-test('entrada y Parque de Minas entregan suficientes píxeles para el recorte y la densidad real', async ({
+test('Parque de Minas entrega suficientes píxeles para el recorte y la densidad real', async ({
   browser,
   baseURL,
 }) => {
@@ -185,28 +185,23 @@ test('entrada y Parque de Minas entregan suficientes píxeles para el recorte y 
     });
     try {
       const page = await context.newPage();
-      for (const [route, selector] of [
-        ['/', '.entry-card-web img'],
-        ['/inicio/', '#geo-scene-2 .geo-photo img'],
-      ] as const) {
-        await page.goto(route);
-        const image = page.locator(selector);
-        await image.scrollIntoViewIfNeeded();
-        const pixels = await image.evaluate(async (node) => {
-          const img = node as HTMLImageElement;
-          await img.decode();
-          const bitmap = await createImageBitmap(await (await fetch(img.currentSrc)).blob());
-          const required =
-            Math.max(img.clientWidth, (img.clientHeight * bitmap.width) / bitmap.height) *
-            devicePixelRatio;
-          const result = { actual: bitmap.width, required, source: img.currentSrc };
-          bitmap.close();
-          return result;
-        });
-        expect(pixels.actual, `${width}px DPR ${dpr}: ${pixels.source}`).toBeGreaterThanOrEqual(
-          pixels.required * 0.985,
-        );
-      }
+      await page.goto('/');
+      const image = page.locator('#geo-scene-2 .geo-photo img');
+      await image.scrollIntoViewIfNeeded();
+      const pixels = await image.evaluate(async (node) => {
+        const img = node as HTMLImageElement;
+        await img.decode();
+        const bitmap = await createImageBitmap(await (await fetch(img.currentSrc)).blob());
+        const required =
+          Math.max(img.clientWidth, (img.clientHeight * bitmap.width) / bitmap.height) *
+          devicePixelRatio;
+        const result = { actual: bitmap.width, required, source: img.currentSrc };
+        bitmap.close();
+        return result;
+      });
+      expect(pixels.actual, `${width}px DPR ${dpr}: ${pixels.source}`).toBeGreaterThanOrEqual(
+        pixels.required * 0.985,
+      );
     } finally {
       await context.close();
     }
@@ -240,7 +235,7 @@ test('las portadas de ficha respetan su marco en la página y la vista rápida',
   for (const [path, scope, placeId] of [
     ['/lugares/el-destacamento/', '.place-page', 5],
     ['/lugares/museo-de-replicas-en-miniaturas/', '.place-page', 60],
-    ['/inicio/#lugar/campamento-aguas-blancas', '#place-dialog', 23],
+    ['/#lugar/campamento-aguas-blancas', '#place-dialog', 23],
   ] as const) {
     await page.goto(path);
     const frame = page.locator(`${scope} .detail-hero`);
@@ -332,7 +327,7 @@ test('mapa y galería actualizan imagen, rótulo y procedencia en la web común'
   const mapPhoto = photoForDisplay(54);
   const galleryPhoto = photoForAsset('aguas')!;
   const museumPhoto = photoForDisplay(60);
-  await page.goto('/inicio/');
+  await page.goto('/');
   await expect(page.locator('html')).toHaveClass(/js/);
   await page.locator('g[data-map-place="54"]').press('Enter');
   await expect(page.locator('#map-preview-image')).toHaveAttribute(

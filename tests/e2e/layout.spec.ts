@@ -10,7 +10,7 @@ test('el encabezado permanece fijo y deja espacio para las anclas y el menú', a
     { width: 320, height: 540 },
   ]) {
     await page.setViewportSize(viewport);
-    await page.goto('/inicio/#aprender');
+    await page.goto('/#aprender');
     await expect(header).toHaveCSS('position', 'fixed');
     await expect.poll(async () => (await header.boundingBox())!.y).toBe(0);
     await expect
@@ -62,7 +62,7 @@ test('el encabezado muestra una sola línea activa al recargar o navegar', async
 test('la descripción, el crédito y los capítulos de portada conservan su espacio', async ({
   page,
 }) => {
-  await page.goto('/inicio/');
+  await page.goto('/');
   await expect(page.locator('html')).toHaveClass(/\bjs\b/);
   await page.evaluate(() => document.fonts.ready);
 
@@ -116,7 +116,7 @@ test('el buscador alinea las miniaturas, los títulos y las flechas de los resul
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/inicio/');
+  await page.goto('/');
   await page.locator('[data-action="search"]').click();
   const dialog = page.locator('#search-dialog');
   const results = dialog.locator('.search-results a');
@@ -165,7 +165,7 @@ test('el buscador alinea las miniaturas, los títulos y las flechas de los resul
 
 test('el acceso fijo al inicio deja libres los controles de los capítulos', async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 720 });
-  await page.goto('/inicio/');
+  await page.goto('/');
   const story = page.locator('.geo-story.is-pinned');
   await expect(story).toBeVisible();
   await story.evaluate((element) => {

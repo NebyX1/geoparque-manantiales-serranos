@@ -23,7 +23,7 @@ El error de Parque era calcular la entrega sólo con el ancho visible. `object-f
 - `Photo`, la preparación del hero y las imágenes de los controladores codifican con calidad 92. Los nuevos masters WebP son lossless, de modo que no añaden otra compresión con pérdida antes de Astro.
 - Parque de Minas tiene una restauración panorámica y una restauración del recorte editorial que ya se veía en la tarjeta. El segundo permite cubrir la tarjeta a densidad 2 sin estirar un panorama insuficiente. Arequita conserva el encuadre panorámico de la referencia restaurada.
 - Los recortes móviles del hero se regeneraron con `npm run assets:hero`, conservando los píxeles originales de los cuatro archivos actuales. Preloads, breakpoints y fuentes siguen usando los mismos helpers.
-- El logo del navbar enlaza a `/`, con navegación completa al selector de experiencias. Desde allí se elige `/inicio/` o `/experiencia/`.
+- El logo del navbar enlaza a la portada editorial en `/`. El acceso al recorrido 3D está en la barra de navegación.
 - El rótulo del selector reserva espacio para el número de la tarjeta y puede ocupar varias líneas en móvil.
 
 ## Procedencia y límites

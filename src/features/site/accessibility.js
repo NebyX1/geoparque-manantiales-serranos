@@ -51,7 +51,7 @@ export function initAccessibility(c) {
   c.listen(increase, 'click', () => choose(sizes[sizes.indexOf(textSize) + 1]));
   c.listen(dialog.querySelector('[data-text-size-reset]'), 'click', () => choose(100));
   c.listen(dialog, 'close', () => {
-    if (opener?.isConnected) opener.focus({ preventScroll: true });
+    c.focusTrigger(opener);
   });
   c.listen(window, 'storage', (event) => {
     if (event.storageArea === localStorage && (event.key === textSizeKey || event.key === null))

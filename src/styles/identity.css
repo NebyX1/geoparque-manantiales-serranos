@@ -142,24 +142,21 @@ select {
 .progress {
   background: var(--ochre);
 }
-.mobile-menu a {
+.mobile-links a {
   font: 700 clamp(1.875rem, calc(6vw * var(--text-scale)), 3rem)/1 var(--headline);
   letter-spacing: -0.02em;
   min-height: 69px;
 }
-.mobile-menu {
-  background: var(--paper);
-}
-.motion .mobile-menu:not([hidden]) a {
+.motion .mobile-links a {
   animation: menuIn 0.6s var(--ease) both;
 }
-.motion .mobile-menu:not([hidden]) a:nth-child(2) {
+.motion .mobile-links a:nth-child(2) {
   animation-delay: 0.04s;
 }
-.motion .mobile-menu:not([hidden]) a:nth-child(3) {
+.motion .mobile-links a:nth-child(3) {
   animation-delay: 0.08s;
 }
-.motion .mobile-menu:not([hidden]) a:nth-child(4) {
+.motion .mobile-links a:nth-child(4) {
   animation-delay: 0.12s;
 }
 @keyframes menuIn {

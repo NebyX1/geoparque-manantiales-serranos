@@ -45,7 +45,7 @@ const environmentalLinks: Record<EnvironmentalSourceId, string> = {
   presentation: serranaSources.presentation.url,
   expo: serranaSources.expo.url,
   geopark: serranaSources.team.url,
-  editorialGuide: '/inicio/#documentacion',
+  editorialGuide: '/#documentacion',
 };
 
 function environmentalReferences(references: readonly EnvironmentalReference[]) {
@@ -246,7 +246,7 @@ const activityDocuments = learningActivities.map<SerranaKnowledgeDocument>((acti
     activity.care,
   ].join('\n\n'),
   sources: uniqueSources([
-    { title: 'Propuestas de geoeducación', url: '/inicio/#aprender' },
+    { title: 'Propuestas de geoeducación', url: '/#aprender' },
     { title: 'Lectura de apoyo', url: activity.href },
     ...environmentalReferences(activity.sources),
   ]),

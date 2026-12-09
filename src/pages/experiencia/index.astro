@@ -34,12 +34,7 @@ const json = JSON.stringify({ points: experiencePoints, clusters: experienceClus
     <div class="experience-vignette" aria-hidden="true"></div>
 
     <header class="exp-header">
-      <a
-        class="exp-brand"
-        href="/"
-        data-astro-reload
-        aria-label="Manantiales Serranos: elegir experiencia"
-      >
+      <a class="exp-brand" href="/" data-astro-reload aria-label="Inicio de Manantiales Serranos">
         <Photo
           assetKey="site-brand"
           alt=""
@@ -50,15 +45,12 @@ const json = JSON.stringify({ points: experiencePoints, clusters: experienceClus
       <nav class="exp-top-nav" aria-label="Navegación de la experiencia">
         <AccessibilityTrigger />
         <SerranaTrigger variant="experience" />
-        <a href="/inicio/" class="exp-web-link" data-astro-reload aria-label="Ir al sitio web">
-          <span class="exp-web-label">Ir al sitio web</span>
+        <a href="/" class="exp-web-link" data-astro-reload aria-label="Volver al sitio web">
+          <span class="exp-web-label">Volver al sitio web</span>
           <span class="exp-web-compact">Web</span>
           <span class="exp-web-arrow" aria-hidden="true">
             ↗
           </span>
-        </a>
-        <a href="/" class="exp-exit" data-astro-reload aria-label="Salir y elegir experiencia">
-          Salir <span aria-hidden="true">×</span>
         </a>
       </nav>
       <div class="exp-area-bar">
@@ -421,7 +413,7 @@ const json = JSON.stringify({ points: experiencePoints, clusters: experienceClus
       <a id="experience-retry" href="/experiencia/" data-astro-reload>
         Volver a intentar
       </a>
-      <a href="/inicio/" data-astro-reload>
+      <a href="/" data-astro-reload>
         Explorar el sitio web ↗
       </a>
     </section>
@@ -451,7 +443,7 @@ const json = JSON.stringify({ points: experiencePoints, clusters: experienceClus
       </style>
       <p class="exp-no-script">
         El recorrido 3D requiere JavaScript. Podés abrir las fichas de los 61 lugares o{' '}
-        <a href="/inicio/">visitar el sitio web</a>.
+        <a href="/">visitar el sitio web</a>.
       </p>
     </noscript>
     <script id="experience-data" type="application/json" set:html={json} />

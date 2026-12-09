@@ -1,152 +1,38 @@
 ---
-import PortalLayout from '../layouts/PortalLayout.astro';
-import AccessibilityTrigger from '../components/layout/AccessibilityTrigger.astro';
-import Photo from '../components/brand/Photo.astro';
-import territoryArt from '../assets/images/entry/territorio-3d.webp';
-import { Image } from 'astro:assets';
-import '../styles/entry.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import TrustStrip from '../components/sections/TrustStrip.astro';
+import Introduction from '../components/sections/Introduction.astro';
+import GeologicalIntroduction from '../components/sections/GeologicalIntroduction.astro';
+import GeologicalStory from '../components/sections/GeologicalStory.astro';
+import Atlas from '../components/sections/Atlas.astro';
+import TerritoryMap from '../components/sections/TerritoryMap.astro';
+import Nature from '../components/sections/Nature.astro';
+import Culture from '../components/sections/Culture.astro';
+import Circuits from '../components/sections/Circuits.astro';
+import Planner from '../components/sections/Planner.astro';
+import Education from '../components/sections/Education.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Visit from '../components/sections/Visit.astro';
+import Environment from '../components/sections/Environment.astro';
+import Documentation from '../components/sections/Documentation.astro';
 ---
 
-<PortalLayout
-  title="Elegí cómo explorar · Manantiales Serranos"
-  description="Dos formas de descubrir el Geoparque Manantiales Serranos: conocé sus lugares en el sitio web o recorré una experiencia inmersiva en 3D."
-  bodyClass="entry-body"
->
-  <a class="entry-skip" href="#elegi">
-    Saltar a las opciones
-  </a>
-  <div class="entry-shell">
-    <header class="entry-header">
-      <Photo
-        class="entry-brand"
-        assetKey="site-brand"
-        alt="Manantiales Serranos · Geoparque Mundial de la UNESCO"
-        sizes="99px"
-        loading="eager"
-      />
-      <p class="entry-location">
-        <span class="entry-location-dot"></span> LAVALLEJA, URUGUAY
-      </p>
-      <div class="entry-header-actions">
-        <AccessibilityTrigger />
-        <a class="entry-direct" href="/inicio/">
-          Ir al sitio web <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </header>
-
-    <main class="entry-main" id="elegi" tabindex="-1">
-      <div class="entry-intro">
-        <div>
-          <p class="entry-eyebrow">UN TERRITORIO. MUCHAS FORMAS DE SENTIRLO.</p>
-          <h1>
-            Un viaje.
-            <br class="entry-mobile-break" /> <em>Otra mirada.</em>
-          </h1>
-        </div>
-        <p class="entry-intro-copy">
-          La Tierra tiene memoria.
-          <br /> Elegí cómo querés descubrirla.
-        </p>
-      </div>
-
-      <div class="entry-choices">
-        <a
-          class="entry-card entry-card-web"
-          href="/inicio/"
-          aria-labelledby="entry-web-title entry-web-action"
-        >
-          <div class="entry-card-visual">
-            <Photo
-              assetKey="arequita"
-              profile="editorial"
-              alt="Paredón rocoso del Cerro Arequita sobre el monte serrano"
-              loading="eager"
-              fetchpriority="high"
-              sizes="(max-width: 720px) 92vw, (max-width: 1600px) 45vw, 720px"
-            />
-            <span class="entry-visual-label">
-              <span></span> EL TERRITORIO TE ESPERA
-            </span>
-            <span class="entry-visual-number" aria-hidden="true">
-              01
-            </span>
-          </div>
-          <div class="entry-card-content">
-            <p class="entry-card-kicker">EL SITIO WEB</p>
-            <h2 id="entry-web-title">Descubrí tu próximo destino.</h2>
-            <p class="entry-card-copy">Conocé los lugares, leé sus historias y armá tu viaje.</p>
-            <div class="entry-card-action">
-              <span id="entry-web-action">Explorar el sitio</span>
-              <span class="entry-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </div>
-          </div>
-        </a>
-
-        <a
-          class="entry-card entry-card-world"
-          href="/experiencia/"
-          data-astro-reload
-          data-astro-prefetch="false"
-          aria-labelledby="entry-world-title entry-world-action"
-        >
-          <div class="entry-card-visual entry-world-visual" aria-hidden="true">
-            <div class="entry-orbit entry-orbit-one"></div>
-            <div class="entry-orbit entry-orbit-two"></div>
-            <Image
-              class="entry-world-art"
-              src={territoryArt}
-              widths={[640, 1200, 1800, 2400]}
-              sizes="(max-width: 720px) 92vw, (max-width: 1600px) 45vw, 740px"
-              format="webp"
-              quality={94}
-              alt=""
-            />
-            <span class="entry-visual-label">
-              <span></span> UNA NUEVA PERSPECTIVA
-            </span>
-            <span class="entry-visual-number" aria-hidden="true">
-              02
-            </span>
-            <span class="entry-world-tag">
-              EXPERIENCIA 3D <span>↗</span>
-            </span>
-          </div>
-          <div class="entry-card-content">
-            <p class="entry-card-kicker">LA EXPERIENCIA INMERSIVA</p>
-            <h2 id="entry-world-title">Ponete en marcha.</h2>
-            <p class="entry-card-copy">
-              Recorré un paisaje 3D e interactuá con los puntos del Geoparque.
-            </p>
-            <div class="entry-card-action">
-              <span id="entry-world-action">Entrar a la experiencia</span>
-              <span class="entry-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </div>
-          </div>
-        </a>
-      </div>
-    </main>
-
-    <footer class="entry-footer">
-      <p>
-        GEOLOGÍA <span>·</span> NATURALEZA <span>·</span> CULTURA
-      </p>
-      <p>
-        Vení con curiosidad. Volvé con otra mirada.
-        <br />
-        <a href="/creditos-fotograficos/#gms-01-portada">
-          Fuente de la fotografía del Cerro Arequita
-        </a>
-        <br />
-        <a href="/accesibilidad/">Accesibilidad</a>
-      </p>
-      <span class="entry-footer-mark" aria-hidden="true">
-        MS / UY
-      </span>
-    </footer>
-  </div>
-</PortalLayout>
+<BaseLayout>
+  <Hero />
+  <TrustStrip />
+  <Introduction />
+  <Environment />
+  <Education />
+  <GeologicalIntroduction />
+  <GeologicalStory />
+  <Nature />
+  <Culture />
+  <Atlas />
+  <TerritoryMap />
+  <Circuits />
+  <Planner />
+  <Gallery />
+  <Visit />
+  <Documentation />
+</BaseLayout>

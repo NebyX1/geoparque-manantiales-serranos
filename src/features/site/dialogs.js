@@ -6,7 +6,7 @@ export function initDialogs(c) {
   let currentDialog = null;
   let dialogTrigger = null;
   function syncScrollLock() {
-    document.body.style.overflow = currentDialog || !c.$('#mobile-menu').hidden ? 'hidden' : '';
+    document.body.style.overflow = currentDialog || c.menuOpen ? 'hidden' : '';
   }
   function openDialog(id, focusSelector) {
     const dialog = document.getElementById(id);
@@ -33,8 +33,8 @@ export function initDialogs(c) {
     dialog.close();
     if (resetHash && routePattern.test(location.hash)) history.replaceState(null, '', baseHash);
     syncScrollLock();
-    if (dialogTrigger?.isConnected && !dialogTrigger.closest('dialog'))
-      c.raf(() => dialogTrigger?.isConnected && dialogTrigger.focus({ preventScroll: true }));
+    if (dialogTrigger && !dialogTrigger.closest('dialog'))
+      c.raf(() => c.focusTrigger(dialogTrigger));
   }
   c.$$('dialog:not(#accessibility-dialog, #serrana-dialog)').forEach((dialog) => {
     c.listen(dialog, 'cancel', (event) => {

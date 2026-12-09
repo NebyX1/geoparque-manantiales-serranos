@@ -1,16 +1,19 @@
 export function initMotion(c) {
   const header = c.$('#site-header');
+  const menuToggle = c.$('#mobile-toggle');
   const root = document.documentElement;
-  function syncHeaderHeight() {
+  function syncHeader() {
+    if (c.menuOpen && !menuToggle.getClientRects().length) c.toggleMenu(false);
     const height = `${header.offsetHeight}px`;
     if (root.style.getPropertyValue('--site-header-height') !== height) {
       root.style.setProperty('--site-header-height', height);
       c.measureGeo();
     }
   }
-  syncHeaderHeight();
-  const headerObserver = new ResizeObserver(() => c.raf(syncHeaderHeight));
+  syncHeader();
+  const headerObserver = new ResizeObserver(() => c.raf(syncHeader));
   headerObserver.observe(header, { box: 'border-box' });
+  headerObserver.observe(menuToggle);
   c.cleanups.push(() => {
     headerObserver.disconnect();
     root.style.removeProperty('--site-header-height');
@@ -61,7 +64,7 @@ export function initMotion(c) {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            for (const link of c.$$('.desktop-nav a, #mobile-menu a')) {
+            for (const link of c.$$('.desktop-nav a, .mobile-links a')) {
               const current = link.hash === `#${entry.target.id}`;
               link.classList.toggle('active', current);
               if (current) link.setAttribute('aria-current', 'location');
@@ -78,18 +81,6 @@ export function initMotion(c) {
   } else {
     c.$$('.reveal').forEach((node) => node.classList.add('visible'));
   }
-  c.listen(
-    window,
-    'resize',
-    () => {
-      c.raf(() => {
-        if (!c.$('#mobile-toggle').getClientRects().length && !c.$('#mobile-menu').hidden)
-          c.toggleMenu(false);
-      });
-    },
-    { passive: true },
-  );
-
   Object.defineProperties(c, {
     scrollPending: {
       configurable: true,

@@ -42,12 +42,12 @@
 }
 @media (max-width: 1100px) {
   .desktop-nav {
-    gap: 16px;
+    display: none;
   }
-  .desktop-nav a {
-    font-size: var(--type-small);
+  .mobile-toggle {
+    display: grid;
   }
-  .desktop-nav a .nav-number {
+  .mobile-toggle[aria-expanded='false'] + .mobile-menu {
     display: none;
   }
   .site-header {
@@ -93,12 +93,6 @@
   }
 }
 @media (max-width: 900px) {
-  .desktop-nav {
-    display: none;
-  }
-  .mobile-toggle {
-    display: grid;
-  }
   .geo-intro .section-heading {
     display: block;
   }
@@ -199,25 +193,6 @@
   .brand {
     height: 72px;
     width: 84px;
-  }
-  .header-actions {
-    gap: 8px;
-  }
-  .header-actions .round {
-    width: 39px;
-    height: 39px;
-    min-width: 39px;
-    min-height: 39px;
-  }
-  .trip-button {
-    font-size: var(--type-control);
-    padding: 0 12px;
-    gap: 7px;
-    min-height: 42px;
-  }
-  .trip-button .icon {
-    width: 17px;
-    height: 17px;
   }
   .section {
     padding-block: 65px;
@@ -655,15 +630,8 @@
   }
 }
 @media (max-width: 359px) {
-  .header-actions {
-    gap: 7px;
-  }
   .site-header {
     padding-inline: 18px;
-  }
-  .trip-button {
-    font-size: var(--type-control);
-    padding: 0 10px;
   }
   .geo-tab {
     padding: 6px;

@@ -1,18 +1,22 @@
 ---
+import { getImage } from 'astro:assets';
+import territoryArt from '../../assets/images/entry/territorio-3d.webp';
 import Photo from '../brand/Photo.astro';
 import SerranaTrigger from '../serrana/SerranaTrigger.astro';
 import TripTrigger from '../trip/TripTrigger.astro';
 import AccessibilityTrigger from './AccessibilityTrigger.astro';
+import MobileNavigation from './MobileNavigation.astro';
 
 interface Props {
   serranaPlace?: { id: number; name: string };
 }
 
 const { serranaPlace } = Astro.props;
+const terrain = await getImage({ src: territoryArt, width: 128, format: 'webp', quality: 90 });
 ---
 
 <header class="site-header" id="site-header">
-  <a aria-label="Manantiales Serranos, elegir experiencia" class="brand" href="/" data-astro-reload>
+  <a aria-label="Inicio de Manantiales Serranos" class="brand" href="/">
     <Photo
       alt="Geoparque Mundial de la UNESCO Manantiales Serranos"
       assetKey="campaign-brand"
@@ -21,41 +25,58 @@ const { serranaPlace } = Astro.props;
     />
   </a>
   <nav aria-label="Navegación principal" class="desktop-nav">
-    <a href="/inicio/#historia">La Tierra</a>
-    <a href="/inicio/#naturaleza">Agua y vida</a>
-    <a href="/inicio/#aprender">Educación</a>
-    <a href="/inicio/#explorar">Atlas</a>
-    <a href="/inicio/#visita">Conservar</a>
+    <a href="/#historia">La Tierra</a>
+    <a href="/#naturaleza">Agua y vida</a>
+    <a href="/#aprender">Educación</a>
+    <a href="/#explorar">Atlas</a>
+    <a href="/#visita">Conservar</a>
   </nav>
-  <div class="header-actions">
-    <AccessibilityTrigger />
-    <button
-      type="button"
-      aria-label="Buscar temas y fichas"
-      aria-haspopup="dialog"
-      aria-controls="search-dialog"
-      aria-keyshortcuts="Control+/ Meta+/"
-      class="round"
-      data-action="search"
-    >
-      <svg aria-hidden="true" class="icon">
-        <use href="#i-search"></use>
-      </svg>
-    </button>
-    <TripTrigger />
-    <SerranaTrigger variant="navigation" {...(serranaPlace ? { place: serranaPlace } : {})} />
-    <button
-      type="button"
-      aria-controls="mobile-menu"
-      aria-expanded="false"
-      aria-label="Abrir menú"
-      class="round mobile-toggle"
-      id="mobile-toggle"
-    >
-      <svg aria-hidden="true" class="icon">
-        <use href="#i-menu"></use>
-      </svg>
-    </button>
+  <button
+    type="button"
+    aria-controls="mobile-menu"
+    aria-expanded="false"
+    aria-label="Abrir menú"
+    class="round mobile-toggle"
+    id="mobile-toggle"
+  >
+    <svg aria-hidden="true" class="icon">
+      <use href="#i-menu"></use>
+    </svg>
+  </button>
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="header-actions">
+      <AccessibilityTrigger />
+      <button
+        type="button"
+        aria-label="Buscar temas y fichas"
+        aria-haspopup="dialog"
+        aria-controls="search-dialog"
+        aria-keyshortcuts="Control+/ Meta+/"
+        class="round"
+        data-action="search"
+      >
+        <svg aria-hidden="true" class="icon">
+          <use href="#i-search"></use>
+        </svg>
+        <span class="header-search-label">Buscar</span>
+      </button>
+      <TripTrigger />
+      <div class="header-featured">
+        <SerranaTrigger variant="navigation" {...(serranaPlace ? { place: serranaPlace } : {})} />
+        <a
+          class="header-experience-link"
+          href="/experiencia/"
+          data-astro-reload
+          data-astro-prefetch="false"
+        >
+          <span class="header-experience-emblem" aria-hidden="true">
+            <img src={terrain.src} alt="" width="34" height="34" decoding="async" />
+          </span>
+          <span>Recorrido 3D</span>
+        </a>
+      </div>
+    </div>
+    <MobileNavigation />
   </div>
   <div aria-hidden="true" class="progress" id="page-progress"></div>
 </header>

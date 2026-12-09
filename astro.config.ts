@@ -42,7 +42,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.endsWith('/404/') && !page.endsWith('/health/'),
+      filter: (page) => !/\/(?:404|health|inicio)\/?$/.test(page),
       customPages: buildSite.indexable
         ? [`${buildSite.url}llms.txt`, `${buildSite.url}guia.md`, `${buildSite.url}lugares.md`]
         : [],

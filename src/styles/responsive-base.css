@@ -151,15 +151,6 @@
     height: 72px;
     width: 88px;
   }
-  .desktop-nav {
-    display: none;
-  }
-  .mobile-toggle {
-    display: grid;
-  }
-  .header-actions {
-    gap: 8px;
-  }
   .intro-grid {
     grid-template-columns: 1fr;
     gap: 25px;
@@ -407,32 +398,6 @@
   .brand {
     height: 70px;
     width: 82px;
-  }
-  .header-actions {
-    gap: 7px;
-  }
-  .header-actions > .round {
-    width: 39px;
-    height: 39px;
-  }
-  .trip-button {
-    height: 41px;
-    padding: 0 12px;
-    font-size: var(--type-control);
-    gap: 7px;
-  }
-  .trip-button .icon {
-    height: 16px;
-    width: 16px;
-  }
-  .trip-button .count {
-    height: 17px;
-    min-width: 17px;
-    font-size: var(--type-small);
-  }
-  .mobile-toggle {
-    width: 39px;
-    height: 39px;
   }
   .section {
     padding: 67px var(--gutter);

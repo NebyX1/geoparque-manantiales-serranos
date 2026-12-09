@@ -82,8 +82,9 @@ test('la lectura animada de Serrana termina al detener la consulta o fallar la c
     return route.fulfill({ status: 503, json: { error: 'Serrana no pudo conectarse.' } });
   });
   await page.goto('/lugares/cerro-arequita/');
-  await page.locator('button[data-serrana-open][data-serrana-place-id="1"]').first().click();
   await expect(page.locator('html')).toHaveAttribute('data-text-size', '200');
+  await page.getByRole('button', { name: 'Abrir menú' }).click();
+  await page.locator('#mobile-menu [data-serrana-open][data-serrana-place-id="1"]').click();
   const dialog = page.getByRole('dialog', { name: 'Serrana', exact: true });
   const question = dialog.getByRole('textbox', { name: 'Tu pregunta para Serrana' });
   const send = dialog.getByRole('button', { name: 'Enviar', exact: true });

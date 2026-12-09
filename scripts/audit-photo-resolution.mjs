@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 const stage = process.argv[2] || 'current';
 const output = `reports/experience-review/photo-resolution/${stage}`;
 await fs.mkdir(output, { recursive: true });
-const routes = ['/', '/inicio/', '/lugares/', '/explorar/', '/historias/', '/circuitos/'];
+const routes = ['/', '/lugares/', '/explorar/', '/historias/', '/circuitos/'];
 for (const directory of ['lugares', 'historias', 'circuitos']) {
   for (const entry of await fs.readdir(`dist/${directory}`, { withFileTypes: true })) {
     if (entry.isDirectory()) routes.push(`/${directory}/${entry.name}/`);
@@ -72,12 +72,12 @@ try {
       reducedMotion: 'reduce',
     });
     const page = await context.newPage();
-    const visit = full ? routes : ['/', '/inicio/'];
+    const visit = full ? routes : ['/'];
     for (const route of visit) {
       await page.goto(`http://127.0.0.1:4321${route}`);
       const images = await page.locator('img[data-photo-kind]').evaluateAll(measureImages);
       results.push(...images.map((image) => ({ route, width, height, dpr, ...image })));
-      if (route === '/inicio/') {
+      if (route === '/') {
         for (const selector of ['.education-image', '.nature-photo', '.culture-feature']) {
           await page
             .locator(selector)
@@ -87,13 +87,13 @@ try {
       }
     }
     if (full && dpr === 2) {
-      await page.goto('http://127.0.0.1:4321/inicio/');
+      await page.goto('http://127.0.0.1:4321/');
       await page.locator('[data-gallery="0"]').click();
       for (let index = 0; index < 12; index++) {
         const images = await page.locator('#lightbox-image').evaluateAll(measureImages);
         results.push(
           ...images.map((image) => ({
-            route: '/inicio/#gallery',
+            route: '/#gallery',
             index,
             width,
             height,

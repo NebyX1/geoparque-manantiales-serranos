@@ -1101,11 +1101,6 @@
     gap: 7px;
     font-size: var(--type-small);
   }
-  .exp-top-nav .exp-exit {
-    font-size: 0;
-    gap: 0;
-    padding: 0 9px;
-  }
   .exp-intro h1 {
     font-size: 2.875rem;
     margin-top: 10px;
@@ -1346,11 +1341,11 @@
   .exp-top-nav .exp-web-compact {
     display: inline;
   }
-  .exp-top-nav :is(.exp-web-link, .exp-exit) {
+  .exp-top-nav .exp-web-link {
     justify-content: center;
     min-width: 44px;
   }
-  .experience .exp-header .exp-top-nav :is(.accessibility-trigger, .exp-exit) {
+  .experience .exp-header .exp-top-nav .accessibility-trigger {
     flex: 0 0 44px;
     padding-inline: 0;
   }

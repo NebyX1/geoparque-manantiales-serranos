@@ -37,6 +37,14 @@ function init() {
     filterPlaces: () => {},
     selectMap: () => {},
     updateMapZoom: () => {},
+    focusTrigger(trigger) {
+      if (!trigger?.isConnected) return;
+      const target =
+        trigger.closest('#mobile-menu') && !trigger.getClientRects().length
+          ? document.getElementById('mobile-toggle')
+          : trigger;
+      target?.focus({ preventScroll: true });
+    },
     listen(target, type, listener, options = {}) {
       target?.addEventListener(type, listener, {
         ...(typeof options === 'boolean' ? { capture: options } : options),
@@ -110,7 +118,7 @@ function init() {
       });
     return;
   }
-  // ClientRouter retains this module when returning to the two-choice entrance.
+  // Only editorial pages include the place data needed by these controllers.
   if (!document.getElementById('page-data')) return;
   initCore(c);
   initTripState(c);

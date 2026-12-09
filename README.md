@@ -16,7 +16,7 @@ npm run dev
 
 Abrí `http://localhost:4321/`. Los comandos de Astro leen `.env` para el dominio canónico, la indexación y la conexión a la API. Para usar el chat en local, iniciá Serrana en otra terminal. Por defecto, Astro reenvía `/api/serrana/chat` a `127.0.0.1:5000`. [Instalación y configuración de Serrana](docs/serrana.md)
 
-La entrada ofrece dos recorridos: el sitio editorial en `/inicio/` y la experiencia 3D en `/experiencia/`. Las fichas, historias, circuitos y el planificador conservan sus rutas. Consultar [la experiencia inmersiva](docs/experience.md) para controles, datos y mantenimiento. La [geografía y su precisión](docs/geography.md) y la [procedencia de las miniaturas](docs/model-provenance.md) documentan las fuentes utilizadas.
+El sitio editorial abre en `/`. El botón **Recorrido 3D**, junto a Serrana en la navegación, lleva a `/experiencia/`. Los enlaces anteriores a `/inicio/` redirigen a la portada. Consultá [la experiencia inmersiva](docs/experience.md) para controles, datos y mantenimiento. La [geografía y su precisión](docs/geography.md) y la [procedencia de las miniaturas](docs/model-provenance.md) documentan las fuentes utilizadas.
 
 La experiencia incluye los 61 puntos del Geoparque, ocho casas para recorrer zonas con lugares próximos y miniaturas con procedencia documentada. El Penitente, Stewart Vargas y el río junto a Arequita conservan sus efectos animados; el entorno de Marmarajá incorpora un lagarto animado. Los accesos de las casas comparten la posición de sus puertas y sus rampas.
 
@@ -48,7 +48,7 @@ Astro 7, React 19 para favoritos y planificador, Nano Stores, Tailwind 4 y Daisy
 - `src/data/`: lugares, relatos, circuitos, categorías y assets canónicos.
 - `src/components/`: secciones editoriales Astro, marca, navegación, fichas, SEO e islas.
 - `src/features/`: viaje, búsqueda, mapa, galería, educación, movimiento, experiencia Three.js y lifecycle.
-- `src/pages/`: 84 documentos HTML, incluidas las dos entradas, 61 fichas y la página 404. También genera Markdown, robots, llms y sitemap.
+- `src/pages/` genera 84 documentos HTML, incluidos la portada, el recorrido 3D, las 61 fichas y la página 404. También genera Markdown, robots, llms y sitemap.
 - `src/styles/`: cascada del prototipo separada por responsabilidad y ajustes de accesibilidad.
 - `tests/`: unidades, SEO del build y E2E Chromium/WebKit.
 

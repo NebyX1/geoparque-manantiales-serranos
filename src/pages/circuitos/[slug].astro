@@ -16,7 +16,7 @@ interface Props {
 const { circuit } = Astro.props;
 const structuredData = [
   breadcrumbs([
-    { name: 'Inicio', path: '/inicio/' },
+    { name: 'Inicio', path: '/' },
     { name: 'Itinerarios de aprendizaje', path: '/circuitos/' },
     { name: circuit.name, path: `/circuitos/${circuit.id}/` },
   ]),
@@ -51,7 +51,7 @@ const structuredData = [
 >
   <article class="editorial-page story-page">
     <nav class="breadcrumbs" aria-label="Ubicación">
-      <a href="/inicio/">Inicio</a> / <a href="/circuitos/">Itinerarios de aprendizaje</a>
+      <a href="/">Inicio</a> / <a href="/circuitos/">Itinerarios de aprendizaje</a>
     </nav>
     <p class="eyebrow">
       Secuencia orientativa · {circuit.days} {circuit.days === 1 ? 'jornada' : 'jornadas'} ·{' '}
@@ -92,7 +92,7 @@ const structuredData = [
         condiciones con los responsables de cada sitio.
       </p>
       <p class="visit-note">
-        Consultá las <a href="/inicio/#documentacion">fuentes documentales</a> y las
+        Consultá las <a href="/#documentacion">fuentes documentales</a> y las
         <a href="/historias/conservacion/">orientaciones para conservar el patrimonio</a> antes de
         preparar una actividad.
       </p>

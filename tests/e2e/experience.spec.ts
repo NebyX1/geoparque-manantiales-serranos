@@ -136,34 +136,28 @@ test('el Molino Viejo conserva sus materiales estáticos al avanzar el reloj de 
   // receive the generic animated-water shader intended for rivers and reservoirs.
   expect(changed).toBe(0);
   await page.locator('#experience-miniature-exit').click();
-  await page.locator('a[href="/inicio/"]').first().click();
+  await page.getByRole('link', { name: 'Volver al sitio web' }).click();
   await expect(page.locator('h1')).toContainText(/tiene memoria\./i);
   expect(errors).toEqual([]);
 });
 
-test('la entrada ofrece las dos experiencias y mantiene enlaces utilizables sin JavaScript', async ({
+test('la portada enlaza al recorrido y las fichas siguen accesibles sin JavaScript', async ({
   page,
   browser,
   baseURL,
 }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveCount(1);
-  const website = page.locator('a[href="/inicio/"]').first();
-  const immersive = page.locator('a[href="/experiencia/"]').first();
-  await expect(website).toBeVisible();
-  await expect(immersive).toBeVisible();
-  await website.click();
-  await expect(page).toHaveURL(/\/inicio\/$/);
-  await expect(page.locator('h1')).toContainText(/tiene memoria\./i);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('La Tierra tiene memoria.');
   await expect(page.locator('[data-hero]')).toHaveCount(4);
+  await page.locator('#site-header').getByRole('link', { name: 'Recorrido 3D' }).click();
+  await expect(page).toHaveURL(/\/experiencia\/$/);
 
   const context = await browser.newContext({ javaScriptEnabled: false });
   const noScript = await context.newPage();
+  await noScript.setViewportSize({ width: 390, height: 844 });
   await noScript.goto(`${baseURL}/`);
-  await expect(noScript.locator('a[href="/inicio/"]').first()).toBeVisible();
-  await noScript.locator('a[href="/inicio/"]').first().click();
   await expect(noScript.locator('.place-card:visible')).toHaveCount(places.length);
-  await noScript.goto(`${baseURL}/experiencia/`);
+  await noScript.locator('footer').getByRole('link', { name: 'Recorrido 3D' }).click();
   const noScriptLinks = noScript.locator(
     '#experience-directory .geo-place-list a[href^="/lugares/"]',
   );

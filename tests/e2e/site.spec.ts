@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import heroCrops from '../../docs/hero-crop-manifest.json' with { type: 'json' };
 test.beforeEach(async ({ page }) => {
-  await page.goto('/inicio/');
+  await page.goto('/');
   await expect(page.locator('html')).toHaveClass(/js/);
 });
 test('aprendizaje ambiental, propuestas didácticas y documentos fuente', async ({
@@ -26,9 +26,9 @@ test('aprendizaje ambiental, propuestas didácticas y documentos fuente', async 
   }
 });
 
-test('el logo del navbar vuelve al selector desde la web y las fichas', async ({ page }) => {
+test('el logo y los enlaces anteriores llevan a la portada editorial', async ({ page }) => {
   for (const [route, width] of [
-    ['/inicio/', 1440],
+    ['/historias/geoparque/', 1440],
     ['/lugares/cerro-arequita/', 390],
   ] as const) {
     await page.setViewportSize({ width, height: 900 });
@@ -36,10 +36,11 @@ test('el logo del navbar vuelve al selector desde la web y las fichas', async ({
     await page.locator('.site-header .brand').focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new URL('/', page.url()).toString());
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Un viaje.');
-    await expect(page.locator('.entry-card-web')).toHaveAttribute('href', '/inicio/');
-    await expect(page.locator('.entry-card-world')).toHaveAttribute('href', '/experiencia/');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/tiene memoria\./i);
   }
+  await page.goto('/inicio/?origen=guia#aprender');
+  await expect(page).toHaveURL(/\/\?origen=guia#aprender$/);
+  await expect(page.locator('#aprender')).toBeVisible();
 });
 test('home, fotografías, controles del hero y capítulos por teclado', async ({ page }) => {
   await expect(page.locator('h1')).toContainText(/tiene memoria\./i);
@@ -105,7 +106,7 @@ test('el carrusel conserva la foto visible al cambiar mientras se decodifica', a
         await new Promise((resolve) => window.setTimeout(resolve, 1500));
     };
   });
-  await page.goto('/inicio/');
+  await page.goto('/');
   const hero = page.locator('.hero');
   await hero.locator('[data-hero="1"]').click();
   await expect(hero.locator('.hero-image[data-slide="1"].active')).toBeVisible();
@@ -132,7 +133,7 @@ for (const viewport of [
     });
     try {
       const page = await context.newPage();
-      await page.goto('/inicio/');
+      await page.goto('/');
       await expect(page.locator('html')).toHaveClass(/\bjs\b/);
       for (let slide = 0; slide < 4; slide++) {
         if (slide > 0) await page.locator(`[data-hero="${slide}"]`).click();
@@ -302,14 +303,72 @@ test('galería, captions, flechas, quiz y privacidad', async ({ page }) => {
   await page.locator('[data-action="privacy"]').click();
   await expect(page.locator('#article-content')).toContainText('Tu cuaderno se queda con vos.');
 });
-test('menú mobile, foco y Escape', async ({ page }) => {
+test('la hamburguesa reúne los controles de la barra y conserva el foco', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const header = page.locator('#site-header');
+  const toggle = header.locator('#mobile-toggle');
+  const menu = header.locator('#mobile-menu');
+  const actions = menu.locator('.header-actions');
+  const tour = actions.getByRole('link', { name: 'Recorrido 3D', exact: true });
+  await page.setViewportSize({ width: 1101, height: 844 });
+  await expect(toggle).toBeHidden();
+  await expect(actions.locator('button:visible')).toHaveCount(4);
+  await expect(tour).toBeInViewport({ ratio: 1 });
+
+  await page.setViewportSize({ width: 1100, height: 844 });
+  await expect(header.locator('a:visible, button:visible')).toHaveCount(2);
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator('#mobile-toggle').click();
-  await expect(page.locator('#mobile-menu')).toBeVisible();
+  await expect(header.locator('a:visible, button:visible')).toHaveCount(2);
+  await toggle.press('Enter');
+  await expect(menu).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('main')).toHaveAttribute('inert', '');
+  await expect(actions.getByRole('button', { name: 'Accesibilidad' })).toBeFocused();
+  await expect(tour).toBeInViewport({ ratio: 1 });
+  await expect(tour).toHaveAttribute('href', '/experiencia/');
+
+  for (const [name, id] of [
+    ['Accesibilidad', 'accessibility-dialog'],
+    ['Buscar temas y fichas', 'search-dialog'],
+    [/Mi cuaderno/, 'trip-dialog'],
+    ['Conversar con Serrana', 'serrana-dialog'],
+  ] as const) {
+    const trigger = actions.getByRole('button', { name });
+    await trigger.press('Enter');
+    await expect(page.locator(`#${id}`)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator(`#${id}`)).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  }
+
+  await toggle.focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(menu.getByRole('link', { name: 'Cuidar el territorio' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(toggle).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(page.locator('#mobile-menu')).toBeHidden();
-  await expect(page.locator('#mobile-toggle')).toBeFocused();
+  await expect(menu).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await expect(page.locator('main')).not.toHaveAttribute('inert', '');
+
+  await page.keyboard.press('Control+/');
+  await expect(page.locator('#global-search')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+
+  await toggle.press('Enter');
+  await page.setViewportSize({ width: 1101, height: 844 });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(actions.locator('button:visible')).toHaveCount(4);
+  await expect(page.locator('main')).not.toHaveAttribute('inert', '');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await toggle.press('Enter');
+  await menu.getByRole('link', { name: 'Atlas del territorio' }).click();
+  await expect(page).toHaveURL(/\/#explorar$/);
+  await expect(menu).toBeHidden();
 });
 test('movimiento reducido muestra todas las escenas en flujo y pausa el hero', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -342,7 +401,7 @@ test('navegación repetida ClientRouter: sin listeners acumulados ni errores de 
 });
 test('accesibilidad automática sin serious/critical en home, atlas y ficha', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const route of ['/inicio/', '/explorar/', '/lugares/cerro-arequita/', '/planifica/']) {
+  for (const route of ['/', '/explorar/', '/lugares/cerro-arequita/', '/planifica/']) {
     await page.goto(route);
     await expect(page.locator('html')).toHaveClass(/js/);
     await page.evaluate(() => document.fonts.ready);
@@ -360,7 +419,7 @@ test('recursos sin 404, rutas directas y 404 real', async ({ page, request }) =>
     if (response.status() === 404) missing.push(response.url());
   });
   for (const route of [
-    '/inicio/',
+    '/',
     '/explorar/',
     '/historias/agua/',
     '/circuitos/arequita/',
@@ -387,7 +446,7 @@ test('sin JavaScript: 61 enlaces rastreables, capítulos y ficha íntegra', asyn
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto(`${baseURL}/inicio/`);
+  await page.goto(`${baseURL}/`);
   await expect(page.locator('.place-card:visible')).toHaveCount(61);
   await expect(page.locator('.geo-scene:visible')).toHaveCount(4);
   await page.locator('.place-card[data-id="1"] h3 a').click();

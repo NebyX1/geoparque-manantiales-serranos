@@ -18,7 +18,7 @@ test('capturas del prototipo y migración en todos los tamaños y pantallas baja
     await page.setViewportSize({ width, height: 900 });
     for (const [label, origin] of [
       ['reference', 'http://127.0.0.1:4323/'],
-      ['astro', 'http://127.0.0.1:4321/inicio/'],
+      ['astro', 'http://127.0.0.1:4321/'],
     ]) {
       await page.goto(origin!);
       await page.evaluate(() => document.fonts.ready);
@@ -87,7 +87,7 @@ test('capturas del prototipo y migración en todos los tamaños y pantallas baja
     { width: 844, height: 390 },
   ]) {
     await page.setViewportSize(viewport);
-    await page.goto('/inicio/');
+    await page.goto('/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
@@ -102,7 +102,7 @@ test('capturas del prototipo y migración en todos los tamaños y pantallas baja
     reducedMotion: 'reduce',
   });
   const zoomPage = await zoomContext.newPage();
-  await zoomPage.goto('http://127.0.0.1:4321/inicio/');
+  await zoomPage.goto('http://127.0.0.1:4321/');
   await zoomPage.evaluate(async () => {
     await document.fonts.ready;
     await document.querySelector<HTMLImageElement>('img[fetchpriority="high"]')?.decode();
@@ -114,7 +114,7 @@ test('capturas del prototipo y migración en todos los tamaños y pantallas baja
   await zoomContext.close();
 });
 
-test('entrada y experiencia: 320–1920, landscape, pantalla baja y zoom 200%', async ({
+test('acceso y experiencia 3D en varios anchos, pantalla baja y zoom 200%', async ({
   page,
   browser,
   browserName,
@@ -135,21 +135,12 @@ test('entrada y experiencia: 320–1920, landscape, pantalla baja y zoom 200%', 
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     await page.goto('/');
-    await page.evaluate(async () => {
-      await document.fonts.ready;
-      await Promise.allSettled([...document.images].map((image) => image.decode()));
-    });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-      true,
-    );
-    await expect(page.locator('a[href="/inicio/"]').first()).toBeVisible();
-    await expect(page.locator('a[href="/experiencia/"]').first()).toBeVisible();
-    await page.screenshot({
-      path: `${directory}/entrada-${viewport.width}x${viewport.height}.png`,
-      animations: 'disabled',
-      fullPage: true,
-    });
-    await page.locator('a[href="/experiencia/"]').first().click();
+    await expect(page.locator('html')).toHaveClass(/\bjs\b/);
+    const toggle = page.locator('#mobile-toggle');
+    if (await toggle.isVisible()) await toggle.click();
+    const tour = page.locator('#site-header').getByRole('link', { name: 'Recorrido 3D' });
+    await expect(tour).toBeInViewport({ ratio: 1 });
+    await tour.click();
     await expect(page.locator('[data-experience]')).toHaveAttribute('data-state', 'ready');
     await page.locator('#experience-places-toggle').click();
     await page.locator('[data-place-travel="1"]').click();
@@ -176,24 +167,14 @@ test('entrada y experiencia: 320–1920, landscape, pantalla baja y zoom 200%', 
     reducedMotion: 'reduce',
   });
   const zoomPage = await zoomContext.newPage();
-  for (const [name, route] of [
-    ['entrada', '/'],
-    ['experiencia', '/experiencia/'],
-  ]) {
-    await zoomPage.goto(`http://127.0.0.1:4321${route}`);
-    if (route === '/experiencia/') {
-      await expect(zoomPage.locator('[data-experience]')).toHaveAttribute('data-state', 'ready');
-      await zoomPage.locator('#experience-places-toggle').click();
-      await zoomPage.locator('[data-place-travel="1"]').click();
-      await expect(zoomPage.locator('[data-holo-panel="1"]')).toBeVisible();
-    }
-    expect(await zoomPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-      true,
-    );
-    await zoomPage.screenshot({
-      path: `${directory}/${name}-zoom-200.png`,
-      fullPage: route === '/',
-    });
-  }
+  await zoomPage.goto('http://127.0.0.1:4321/experiencia/');
+  await expect(zoomPage.locator('[data-experience]')).toHaveAttribute('data-state', 'ready');
+  await zoomPage.locator('#experience-places-toggle').click();
+  await zoomPage.locator('[data-place-travel="1"]').click();
+  await expect(zoomPage.locator('[data-holo-panel="1"]')).toBeVisible();
+  expect(await zoomPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+    true,
+  );
+  await zoomPage.screenshot({ path: `${directory}/experiencia-zoom-200.png` });
   await zoomContext.close();
 });

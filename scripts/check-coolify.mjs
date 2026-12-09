@@ -42,7 +42,7 @@ async function request(base, path, expected, init) {
 
 const [health, page, guide, readiness] = await Promise.all([
   request(web, '/health', 200),
-  request(web, '/inicio/', 200),
+  request(web, '/', 200),
   request(web, '/serrana/guia.md', 200),
   request(api, '/api/ready', 200),
   request(web, '/__verificacion_coolify_inexistente__/', 404),

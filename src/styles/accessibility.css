@@ -162,24 +162,11 @@ button.accessibility-trigger {
   line-height: 1.4;
   padding-inline: 0.15em;
 }
-.entry-header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 8px 18px;
-}
-.entry-header-actions .entry-direct {
-  margin-left: 0;
-}
 .exp-header .accessibility-label {
   display: none;
 }
 .site-header .desktop-nav a {
   font-size: var(--type-control);
-}
-.site-header .header-actions > .mobile-toggle {
-  margin: 0;
 }
 html:not(.js) .site-header #mobile-toggle {
   display: none;
@@ -192,15 +179,15 @@ html:not(.js) .site-header #mobile-toggle {
   box-shadow: 0 0 0 2px #122d23;
   outline-offset: 3px;
 }
-.mobile-menu a {
+.mobile-links a {
   gap: 12px;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
-.mobile-menu a .icon {
+.mobile-links a .icon {
   flex: none;
 }
-.mobile-menu [aria-current='location'] {
+.mobile-links [aria-current='location'] {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -235,22 +222,6 @@ html:not(.js) .site-header #mobile-toggle {
   .accessibility-label {
     display: none;
   }
-  .site-header .header-actions {
-    gap: 6px;
-  }
-}
-@media (max-width: 520px) {
-  .site-header .trip-button {
-    position: relative;
-    padding: 0 10px;
-  }
-  .site-header .trip-button > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
-    overflow: hidden;
-  }
 }
 @media (max-width: 359px) {
   header.site-header {
@@ -263,16 +234,6 @@ html:not(.js) .site-header #mobile-toggle {
   .js .geo-title > span {
     white-space: normal;
     overflow-wrap: anywhere;
-  }
-}
-@media (max-width: 280px) {
-  .site-header {
-    height: auto;
-    min-height: var(--nav);
-    flex-wrap: wrap;
-  }
-  .site-header .header-actions {
-    flex-wrap: wrap;
   }
 }
 @media (max-width: 800px) {
@@ -293,9 +254,8 @@ html[data-text-size] .site-header .desktop-nav {
 html[data-text-size] .site-header .mobile-toggle {
   display: grid;
 }
-html[data-text-size] .site-header .header-actions {
-  flex-wrap: wrap;
-  justify-content: flex-end;
+html[data-text-size] .site-header .mobile-toggle[aria-expanded='false'] + .mobile-menu {
+  display: none;
 }
 html[data-text-size] .geo-title > span {
   white-space: normal;
@@ -420,11 +380,6 @@ html[data-text-size] .experience .exp-directory {
 @media (max-width: 500px), (max-height: 440px) {
   html[data-text-size] .exp-area-bar > span {
     display: none;
-  }
-  html[data-text-size] .exp-top-nav .exp-exit {
-    font-size: 0;
-    gap: 0;
-    padding-inline: 9px;
   }
   html[data-text-size] .holo-header {
     margin-inline: 8px;

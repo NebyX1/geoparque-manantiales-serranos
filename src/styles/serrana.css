@@ -722,7 +722,7 @@
   }
 }
 
-@media (max-width: 620px), (min-width: 901px) and (max-width: 1320px) {
+@media (min-width: 1101px) and (max-width: 1320px) {
   .serrana-trigger--navigation {
     width: 44px;
     justify-content: center;
@@ -730,28 +730,6 @@
   }
   .serrana-trigger--navigation span {
     display: none;
-  }
-}
-
-@media (max-width: 399px) {
-  #site-header {
-    gap: 4px;
-    padding-inline: 8px;
-  }
-  #site-header .brand {
-    width: 54px;
-  }
-  #site-header .header-actions {
-    gap: 2px;
-  }
-  #site-header .accessibility-trigger {
-    width: 44px;
-    padding-inline: 0;
-  }
-  #site-header .trip-button {
-    justify-content: center;
-    gap: 3px;
-    padding-inline: 0;
   }
 }
 

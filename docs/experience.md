@@ -1,6 +1,6 @@
 # Experiencia inmersiva
 
-La raíz `/` permite elegir entre el sitio editorial existente (`/inicio/`) y el recorrido con Three.js (`/experiencia/`). Astro sigue generando el HTML de todas las rutas. React conserva su alcance en favoritos y planificador.
+La raíz `/` abre el sitio editorial. El botón **Recorrido 3D** de la navegación lleva al recorrido con Three.js en `/experiencia/`. En pantallas angostas está dentro del menú desplegable, junto a Serrana. Astro genera el HTML de las rutas y React se usa en favoritos y el planificador.
 
 El documento 3D usa navegación nativa al entrar y salir: las transiciones visuales de páginas quedan fuera de ese límite para evitar bloqueos al capturar una escena WebGL. Al salir se liberan los recursos; si el navegador recupera el documento desde su caché de navegación, se crea un canvas nuevo y se reinicia el lifecycle antes de habilitar el recorrido.
 
@@ -50,6 +50,6 @@ Los límites de resolución y la calidad adaptativa son mecanismos implementados
 
 ## Verificación
 
-`npm run verify` incluye pruebas del portal, sitio anterior, las 61 fichas, ventanas múltiples, movimiento, pausa, teclado, clic izquierdo, fallo WebGL, navegación repetida y accesibilidad en Chromium/WebKit. Las capturas de ambas entradas y de la experiencia cubren 320–1920 px, pantalla baja, landscape y viewport equivalente a zoom de 200%.
+`npm run verify` comprueba el acceso desde la portada, las 61 fichas, ventanas múltiples, movimiento, pausa, teclado, clic izquierdo, fallo WebGL, navegación repetida y accesibilidad en Chromium y WebKit. Las capturas de la portada y del recorrido cubren de 320 a 1920 px, pantallas bajas, orientación horizontal y un tamaño de ventana equivalente a un zoom del 200 %.
 
-Playwright limita sus workers a dos porque las escenas de WebGL comparten recursos gráficos. Ejecutar una sola suite por vez en los puertos 4321 y 4323. Las capturas se generan en `test-results/experience-visual/`; el prototipo histórico sigue comparándose con `/inicio/`.
+Playwright limita sus workers a dos porque las escenas de WebGL comparten recursos gráficos. Ejecutá una sola suite por vez en los puertos 4321 y 4323. Las capturas del recorrido se generan en `test-results/experience-visual/`. La comparación con el prototipo histórico usa la portada en `/`.

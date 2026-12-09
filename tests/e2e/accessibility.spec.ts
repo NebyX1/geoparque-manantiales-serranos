@@ -6,15 +6,17 @@ test('el tamaño de texto alcanza el 200 % y se conserva al navegar y recargar',
 }) => {
   await page.setViewportSize({ width: 320, height: 600 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/inicio/');
+  await page.goto('/');
   const trigger = page.getByRole('button', { name: 'Accesibilidad', exact: true });
   const dialog = page.getByRole('dialog', { name: 'Accesibilidad' });
   const more = dialog.getByRole('button', { name: /aumentar tamaño del texto/i });
   const description = page.locator('.hero-description');
-  const menu = page.getByRole('button', { name: 'Abrir menú' });
+  const menu = page.locator('#mobile-toggle');
   const initial = await description.evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
   await expect(menu).toBeInViewport({ ratio: 1 });
 
+  await menu.press('Enter');
+  await expect(trigger).toBeFocused();
   await trigger.press('Enter');
   await expect(more).toBeFocused();
   for (const size of [125, 150, 175, 200]) {
@@ -35,19 +37,18 @@ test('el tamaño de texto alcanza el 200 % y se conserva al navegar y recargar',
   await expect(search).toBeVisible();
   await page.setViewportSize({ width: 320, height: 600 });
 
-  await page.getByRole('button', { name: 'Abrir menú' }).press('Enter');
-  await expect(
-    page.getByRole('link', { name: 'Historia de la Tierra', exact: true }).first(),
-  ).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: 'Abrir menú' })).toBeFocused();
+  await expect(menu).toBeFocused();
+  await expect(search).toBeHidden();
 
-  await page.locator('[data-accessibility-open]').press('Enter');
+  await menu.press('Enter');
+  await trigger.press('Enter');
   await page.getByRole('link', { name: 'Información de accesibilidad y contacto' }).click();
   await expect(page).toHaveURL(/\/accesibilidad\/?$/);
   await expect(page.locator('html')).toHaveAttribute('data-text-size', '200');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-text-size', '200');
+  await menu.click();
   await trigger.click();
   await dialog.getByRole('button', { name: /reducir tamaño del texto/i }).press('Space');
   await expect(page.locator('#text-size-status')).toContainText('175 %');
@@ -57,15 +58,24 @@ test('el tamaño de texto alcanza el 200 % y se conserva al navegar y recargar',
 });
 
 test('la preferencia de tamaño se comparte con otra pestaña', async ({ context, page }) => {
-  await page.goto('/inicio/');
+  await page.goto('/');
   const second = await context.newPage();
   await second.goto('/experiencia/modelos/');
 
-  await page.getByRole('button', { name: 'Accesibilidad', exact: true }).click();
+  const trigger = page.getByRole('button', { name: 'Accesibilidad', exact: true });
+  const menu = page.locator('#mobile-toggle');
+  await trigger.click();
   await page.getByRole('button', { name: /aumentar tamaño del texto/i }).click();
   await expect(second.locator('html')).toHaveAttribute('data-text-size', '125');
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+  await menu.press('Enter');
+  await trigger.press('Enter');
   await page.getByRole('button', { name: 'Restablecer', exact: true }).click();
   await expect(second.locator('html')).not.toHaveAttribute('data-text-size');
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
 });
 
 test('el salto de teclado y los controles de accesibilidad se mantienen visibles', async ({
@@ -83,6 +93,7 @@ test('el salto de teclado y los controles de accesibilidad se mantienen visibles
   await page.keyboard.press('Enter');
   await expect(page.locator('#contenido')).toBeFocused();
 
+  await page.getByRole('button', { name: 'Abrir menú' }).press('Enter');
   const trigger = page.getByRole('button', { name: 'Accesibilidad', exact: true });
   await expect(trigger).toBeVisible();
   const bounds = await trigger.boundingBox();

@@ -44,12 +44,145 @@
   background: var(--deep);
 }
 
-.mobile-menu {
+.header-featured {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+
+.header-experience-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  border: 1px solid #8ba469;
+  border-radius: 100px;
+  background: linear-gradient(125deg, #f0f8d4, #d8e9af);
+  color: var(--deep);
+  font: 740 var(--type-control) / 1.15 var(--sans);
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 #fff9;
+}
+
+.header-experience-link:hover {
+  border-color: #5f834b;
+  background: #d3e9a2;
+}
+
+.header-experience-emblem {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 34px;
+  block-size: 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #214b4a;
+}
+
+.header-experience-emblem img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  transform: scale(1.28);
+}
+
+@media (min-width: 1101px) and (max-width: 1439px) {
+  .site-header {
+    padding-inline: clamp(1.5rem, 3.2vw, 3.25rem);
+    gap: 16px;
+  }
+
+  .desktop-nav {
+    gap: 14px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+}
+
+.mobile-toggle[aria-expanded='true'] + .mobile-menu {
+  position: absolute;
+  inset-block-start: var(--site-header-height, var(--nav));
+  inset-inline: 0;
+  display: block;
+  block-size: calc(100dvh - var(--site-header-height, var(--nav)));
+  padding: 1.25rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
   background: var(--paper) url('../assets/images/campaign/franja-serrana.webp') center bottom / auto
     12rem no-repeat;
 }
 
-.mobile-menu a {
+.mobile-toggle[aria-expanded='true'] + .mobile-menu .mobile-links {
+  display: block;
+}
+
+.mobile-toggle[aria-expanded='true'] + .mobile-menu .header-actions {
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.625rem;
+  margin-block-end: 0.75rem;
+}
+
+.mobile-toggle[aria-expanded='true'] + .mobile-menu .header-actions > button:not([hidden]) {
+  flex: 1 1 min(100%, 8rem);
+}
+
+.mobile-toggle[aria-expanded='true'] + .mobile-menu .header-featured {
+  display: grid;
+  flex: 1 1 min(100%, 16.625rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  align-items: stretch;
+}
+
+.mobile-toggle[aria-expanded='true']
+  + .mobile-menu
+  .header-actions
+  :is(button:not([hidden]), .header-experience-link) {
+  display: flex;
+  justify-content: flex-start;
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 48px;
+  padding-block: 0.35rem;
+  padding-inline: min(0.65rem, 3vw);
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  font: 650 var(--type-control) / 1.15 var(--sans);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transform: none;
+}
+
+.mobile-toggle[aria-expanded='true'] + .mobile-menu .header-actions .round {
+  background: var(--white);
+}
+
+.mobile-toggle[aria-expanded='true'] + .mobile-menu .header-actions .round:hover {
+  background: var(--sage);
+}
+
+.mobile-toggle[aria-expanded='true'] + .mobile-menu .accessibility-trigger > [aria-hidden] {
+  flex: none;
+  white-space: nowrap;
+}
+
+.mobile-toggle[aria-expanded='true'] + .mobile-menu .trip-button .count {
+  margin-inline-start: auto;
+}
+
+.mobile-toggle[aria-expanded='true']
+  + .mobile-menu
+  :is(.accessibility-label, .header-search-label, .serrana-trigger--navigation span) {
+  display: inline;
+}
+
+.mobile-links a {
   font-family: var(--headline);
   font-size: clamp(1.25rem, 0.75rem + 3.5vw, 2.125rem);
   text-transform: none;
