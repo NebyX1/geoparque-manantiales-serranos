@@ -7,13 +7,23 @@ Las referencias fotográficas y las ortofotos de la reconstrucción nueva se con
 Con Blender 4.5 LTS, desde la raíz del proyecto:
 
 ```text
-blender -b -t 4 --python scripts/models/architecture_models.py -- 41 --render
+blender -b -t 4 --python scripts/models/architecture_models.py -- 45 --render
 blender -b -t 4 --python scripts/models/architecture_models.py -- 32 34 --render
 ```
 
-Sin IDs genera las 20 maquetas. Cada GLB se exporta bajo `public/models/geosites/rebuilt/gms-XX.glb`. `--render` produce frente y oblicua para revisión. Los caracteres y objetos estáticos se convierten a mallas y se agrupan por material. Las maquetas industriales usan la planta visible en ortofotos IDE y fotografías de MIEM y del operador.
+Sin IDs genera las 18 maquetas de Blender. Cada GLB se exporta bajo `public/models/geosites/rebuilt/gms-XX.glb`. `--render` produce frente y oblicua para revisión. Los caracteres y objetos estáticos se convierten a mallas y se agrupan por material. Las maquetas industriales usan la planta visible en ortofotos IDE y fotografías de MIEM y del operador.
 
 Los modelos con texturas publican los archivos WebP en `src/assets/images/experience-miniature/<modelo>/`. Al volver a exportar el Molino Viejo, actualizá las referencias de sus texturas y verificá su carga desde el visor. El contrato de publicación se comprueba en `tests/unit/model-assets.test.ts` y `tests/seo/build.test.ts`.
+
+## Casa de la Cultura de Minas
+
+Convertí `casa de la cultura.dwg` con [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_Converter) a DXF `ACAD2018`, sin auditoría correctiva. Con `ezdxf==1.4.5` instalado, exportá únicamente GMS-42:
+
+```text
+python scripts/models/import-casa-cultura.py "ruta/casa de la cultura.dxf" public/models/geosites/rebuilt/gms-42.glb
+```
+
+El exportador utiliza las caras tridimensionales y aplica un acabado neutro para distinguir aberturas y rejería. El registro de procedencia y la huella del archivo revisado se conservan en `docs/model-provenance.md` y `docs/landmark-asset-approvals.json`.
 
 ## Entornos naturales
 

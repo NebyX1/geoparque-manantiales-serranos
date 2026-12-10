@@ -498,23 +498,6 @@ def belloni36():
         for k in range(3):ball('Small planter greenery',x-.3+k*.3,-2.6,.52,.16,LEAF,(1,.7,.7))
     bench(0,-2.6,2.4)
 
-def culture42():
-    base(12,10);box('Preserved Lavalleja birthplace in cultural courtyard',-.9,1,.2,7.8,5.2,3.05,CREAM)
-    box('Grey lower wall plinth',-.9,-1.66,.2,7.85,.16,.53,GREY)
-    trim('Low cream cornice',-.9,-1.65,3.19,8.05,.25,WHITE)
-    for x in [-4.8+i*.16 for i in range(50)]:cylinder('Visible red clay tile edge',x,-1.63,3.3,.055,.22,TILE,10)
-    door('Birthplace rectangular timber door',.5,-1.72,.2,1.05,2.15)
-    window('Grilled birthplace window',-2.25,-1.74,1.0,.9,1.35,WOOD,DARK,True)
-    box('Exposed brick corner patch',2.94,-1.73,1.03,.1,.08,1.85,BRICK)
-    box('Exposed brick corner front',2.7,-1.73,1.03,.5,.09,1.85,BRICK)
-    brick_courses(2.7,-1.78,1.05,.48,1.8)
-    for x in [-3.4,-.55,1.8]:
-        cylinder('Terracotta courtyard pot',x,-2.3,0,.18,.45,TILE,16,r2=.29)
-        for k in range(3):beam('Courtyard potted plant',(x,-2.3,.4),(x+(k-1)*.13,-2.3,1.0+(.2 if k==1 else 0)),.025,LEAF)
-    for i in range(6):box('Courtyard paving joints',0,-3.9+i*.42,-.003,11.5,.015,.012,GREY)
-    steps(4,-1.2,2.1,5,.15,.36)
-    text('Birthplace small identifying plaque','CASA NATAL\nJ. A. LAVALLEJA',1.8,-1.81,2.0,.13,GREY)
-
 def cemetery43():
     base(16,9)
     for x in [-5.5,5.5]:box('Long low white cemetery wall',x,0,0,6.2,.65,2.25,WHITE)
@@ -708,7 +691,7 @@ def palette():
     PAVING=material('Context stone paving','#aaab9c');LEAF=material('Broadleaf canopy','#527455');BARK=material('Tree bark','#79634e')
     GLASS=material('Skylight glass','#789ca0',.23);RED=material('Welded robot oxide red','#a84a38',.75,.35);BLUE=material('Museum sign blue','#28596d')
 
-BUILDERS={27:culture27,28:cuna28,29:plaza29,30:pitch30,32:industrial32,34:quarry34,35:station35,36:belloni36,37:school37,38:school38,40:irisarri40,42:culture42,43:cemetery43,44:alfajor44,45:theatre45,47:house47,48:teresita48,60:miniatures60,61:mill61}
+BUILDERS={27:culture27,28:cuna28,29:plaza29,30:pitch30,32:industrial32,34:quarry34,35:station35,36:belloni36,37:school37,38:school38,40:irisarri40,43:cemetery43,44:alfajor44,45:theatre45,47:house47,48:teresita48,60:miniatures60,61:mill61}
 
 def finish(model_id):
     # Convert letters and merge static geometry by material, preserving individual forms.

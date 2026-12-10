@@ -3,7 +3,7 @@
   "reviewedAt": "2026-11-08T22:19:09.940075+00:00",
   "reviewer": "Independent visual quality gate",
   "status": "APROBADO",
-  "scope": "48 current rebuilt GLB assets: 45 retain their original numeric geometry approval; GMS-08, GMS-52 and GMS-61 have subsequent user-requested, independently approved qualitative revisions with their previous approvals archived. GMS-41 was retired and is now one of 13 inherited models. Revisions to GMS-01, 09, 41 and 52 are covered by landmark-reuse-review.json; the subsequent GMS-61 reconstruction is covered by molino-viejo-review.json. Other inherited models retain their earlier regression review.",
+  "scope": "48 current rebuilt GLB assets: 44 retain their original numeric geometry approval. GMS-08, GMS-52 and GMS-61 have subsequent qualitative revisions with previous approvals archived. GMS-42 uses the supplied architectural CAD model, validated as glTF and reviewed in the viewer. GMS-41 was retired and is now one of 13 inherited models. Revisions to GMS-01, 09, 41 and 52 are covered by landmark-reuse-review.json; the subsequent GMS-61 reconstruction is covered by molino-viejo-review.json. Other inherited models retain their earlier regression review.",
   "audit": "docs/landmark-quality-audit.md",
   "geometryMinimumScore": 80,
   "assets": [
@@ -304,9 +304,27 @@
       "name": "Casa de la Cultura",
       "file": "public/models/geosites/rebuilt/gms-42.glb",
       "status": "APROBADO",
-      "geometryScore": 82,
-      "sha256": "dd98bf47b8132a67932d4627a65d3937338b910fcb029e0ef0c23c771e24f123",
-      "bytes": 323120
+      "sha256": "0b6be7e3d1af58d91125001ac5e8f6cf8d0f36430bf4483c09435655ad04f432",
+      "bytes": 290476,
+      "previousApproval": {
+        "id": 42,
+        "name": "Casa de la Cultura",
+        "file": "public/models/geosites/rebuilt/gms-42.glb",
+        "status": "APROBADO",
+        "geometryScore": 82,
+        "sha256": "dd98bf47b8132a67932d4627a65d3937338b910fcb029e0ef0c23c771e24f123",
+        "bytes": 323120
+      },
+      "revision": {
+        "reason": "Replace the birthplace reconstruction with the architectural surfaces of the supplied DWG.",
+        "qualitativeApproval": true,
+        "review": "docs/model-provenance.md",
+        "reviewedAt": "2026-12-10",
+        "source": "casa de la cultura.dwg",
+        "sourceSha256": "52538ba6fa30835f0dd40b4f086799f66245becb6f016e62a17df47b40e18bdf",
+        "triangles": 6017,
+        "drawCalls": 5
+      }
     },
     {
       "id": 43,
@@ -515,7 +533,7 @@
     "Eight landscapes(3,6,7,8,12,15,21,57) use approximate DEM/IDE orthophoto coverage; individual trees, species and surface detail are not surveyed.",
     "ID8 lacks an unambiguous full ground profile photograph; ID3 does not certify stromatolite surface detail. These limits are published in modelNote.",
     "Unpublished rear faces and dimensions are simplified; approval is a presentable representative miniature, not photogrammetry.",
-    "ID29 preserves canonical name despite published Cabrera/Cortés discrepancy. ID36 preserves legacy institutional pin with a visible current-building note. ID42 selects the birthplace motif within Casa de la Cultura; ID23 selects the old dam motif."
+    "ID29 preserves canonical name despite published Cabrera/Cortés discrepancy. ID36 preserves legacy institutional pin with a visible current-building note. ID42 uses the supplied CAD surfaces with presentation materials; ID23 selects the old dam motif."
   ],
   "geometryScoreScope": "The minimum of 80 applies to the original geometry audit; GMS-08 current style revision uses the qualitative criteria in docs/marmaraja-visual-review.json.",
   "updatedAt": "2026-11-09T00:53:39.087626+00:00",

@@ -28,9 +28,6 @@ const architecture: Record<number, string[]> = {
   37: ['https://commons.wikimedia.org/wiki/File:Escuela_N%C2%B0_1_Artigas_(2).jpg'],
   38: ['https://commons.wikimedia.org/wiki/File:School_N%C2%B08_Guillermo_Cuadri.jpg'],
   40: ['https://www.elpais.com.uy/negocios/125-anos-de-una-historia-enlazada-con-la-de-uruguay'],
-  42: [
-    'https://www.elpais.com.uy/vida-actual/un-recorrido-por-minas-a-traves-de-su-cultura-y-sus-riquezas-literarias',
-  ],
   43: [
     'https://www.waze.com/es/live-map/directions/cementerio-central-minas?to=place.w.199755184.1997355234.12034398',
   ],
@@ -76,7 +73,7 @@ export function modelNote(id: number): string {
   if (id === 36)
     return 'La miniatura representa el edificio fotografiado al pie del Cerro Artigas en 2024. La referencia geográfica del catálogo corresponde al registro institucional anterior; no indica la entrada del edificio representado.';
   if (id === 42)
-    return 'Elemento representativo del conjunto: la casa natal de Lavalleja conservada en el patio de la Casa de la Cultura.';
+    return 'Los dos cuerpos de la Casa de la Cultura de Minas y su patio se muestran a partir del modelo arquitectónico aportado al Geoparque. La miniatura adapta la escala y los acabados para facilitar la lectura de la fachada.';
   if (id === 61)
     return 'Exterior recreado a partir de la galería de obras publicada en julio de 2026: torre de acabado mineral, grupos de ventanas bajo la cúpula, nave marfil y azotea ocre. Las proporciones son una interpretación visual; esa referencia no acredita la finalización posterior de las obras.';
   return inherited.has(id)
